@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>听澜 · 桌面歌词</title>
+<link rel="stylesheet" href="desktop-lyric.css">
+</head>
+<body>
+<div class="dl-shell">
+    <div class="dl-top">
+        <div class="dl-song">
+            <span class="dl-dot" aria-hidden="true"></span>
+            <span id="dlTitle">听澜</span>
+            <span class="dl-artist" id="dlArtist"></span>
+        </div>
+        <button class="dl-close" id="dlClose" type="button" title="关闭桌面歌词" aria-label="关闭桌面歌词">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+    </div>
+    <div class="dl-main" id="dlText">正在等待播放</div>
+    <div class="dl-trans" id="dlTrans"></div>
+    <div class="dl-next" id="dlNext"></div>
+</div>
+<script src="desktop-lyric.js"></script>
+</body>
+</html>
