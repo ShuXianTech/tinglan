@@ -22,8 +22,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
     importBackup: () => ipcRenderer.invoke('backup:import'),
     getSettings: () => ipcRenderer.invoke('settings:get'),
     systemInfo: () => ipcRenderer.invoke('system:info'),
-    getLicenseStatus: () => ipcRenderer.invoke('license:status'),
-    activateLicense: (code) => ipcRenderer.invoke('license:activate', code),
     setAppearance: (appearance) => ipcRenderer.invoke('settings:set-appearance', appearance),
     chooseDownloadDir: () => ipcRenderer.invoke('settings:choose-download-dir'),
     resetDownloadDir: () => ipcRenderer.invoke('settings:reset-download-dir'),

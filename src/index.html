@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src https: blob:; connect-src https:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>听澜</title>
+<link rel="icon" href="data:image/png;base64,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">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="ambient-grid"></span>
+</div>
+<div class="window-bar" id="windowBar">
+    <div class="window-brand">
+        <span class="window-logo" aria-hidden="true">
+            <img class="logo-conch" src="mark-mini.png" alt="">
+        </span>
+        <span class="window-title">听澜</span>
+        <span class="window-divider"></span>
+        <span class="window-subtitle">TINGLAN</span>
+    </div>
+    <div class="window-actions">
+        <button class="win-btn win-pin" id="winPinBtn" type="button" aria-label="窗口置顶" title="窗口置顶" aria-pressed="false">
+            <svg viewBox="0 0 16 16"><path d="M6.3 2.6h3.4l-.7 4.1 2.2 2.4H5l2.2-2.4z" /><path d="M8 9.1v3.4" /></svg>
+        </button>
+        <button class="win-btn" id="winMinBtn" type="button" aria-label="最小化" title="最小化">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10" /></svg>
+        </button>
+        <button class="win-btn" id="winMaxBtn" type="button" aria-label="最大化 / 还原" title="最大化 / 还原">
+            <svg class="icon-max" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1" /></svg>
+            <svg class="icon-restore" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8zM3.5 10.5V2.5h8" /></svg>
+        </button>
+        <button class="win-btn win-close" id="winCloseBtn" type="button" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+    </div>
+</div>
+
+<div class="app-shell" id="appShell">
+    <button class="side-reopen" id="sideReopenBtn" type="button" title="展开侧栏" aria-label="展开侧栏">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="3" width="11.2" height="10" rx="1.8"/><path d="M6.4 3v10"/><path d="M10.4 6.1L12.6 8l-2.2 1.9"/></svg>
+    </button>
+    <aside class="sidebar">
+        <div class="side-head">
+            <span class="side-label">浏览</span>
+            <button class="side-toggle" id="sideToggleBtn" type="button" title="收起侧栏" aria-label="收起侧栏" aria-expanded="true">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="3" width="11.2" height="10" rx="1.8"/><path d="M6.4 3v10"/><path d="M12.9 6.1L10.7 8l2.2 1.9"/></svg>
+            </button>
+        </div>
+        <nav class="side-nav" aria-label="主导航">
+            <button class="tab-btn active" data-tab="search" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M21 21l-4.4-4.4" /></svg>
+                <span>发现音乐</span>
+                <i class="nav-dot"></i>
+            </button>
+            <button class="tab-btn" data-tab="favorites" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.3-1.2C5.9 15.4 3 12.7 3 9.3 3 6.6 5.2 4.5 7.9 4.5c1.5 0 3 .7 4.1 2 1.1-1.3 2.6-2 4.1-2 2.7 0 4.9 2.1 4.9 4.8 0 3.4-2.9 6.1-7.7 10L12 20.5z" /></svg>
+                <span>我的收藏</span>
+                <i class="nav-dot"></i>
+            </button>
+            <button class="tab-btn" data-tab="history" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></svg>
+                <span>最近播放</span>
+                <i class="nav-dot"></i>
+            </button>
+        </nav>
+
+        <div class="side-label side-label-tools">工具</div>
+        <button class="side-action" id="importPlaylistBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M12 8v8M8 12h8" /></svg>
+            <span>导入歌单</span>
+            <span class="side-action-key">+</span>
+        </button>
+
+        <div class="side-spacer"></div>
+
+        <div class="side-note">
+            <div class="side-note-head">
+                <div class="side-note-title"><i class="live-dot"></i>本地便携模式</div>
+            </div>
+            <p>播放记录、收藏与缓存都保存在程序目录，不写入系统盘。</p>
+            <div class="side-note-download" id="sideDownloadLine" title="下载位置">下载到 downloads</div>
+        </div>
+        <div class="side-foot">
+            <span>听澜 · TINGLAN</span>
+            <span id="versionBadge">v1.13.16</span>
+        </div>
+    </aside>
+
+    <main class="main">
+                <div class="main-inner">
+            <div class="tab-panel" data-panel="search">
+                <section class="hero">
+                    <div class="eyebrow"><span class="eyebrow-mark">✦</span><span>PERSONAL MUSIC SPACE</span><i></i><span>ONLINE</span></div>
+                    <h1>今天，想听点什么？</h1>
+                    <p class="hero-copy">搜索歌曲、歌手或专辑，找到属于你的声音。</p>
+
+                    <div class="search-bar">
+                        <div class="search-input-wrap">
+                            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="搜索音乐、歌手、专辑" autocomplete="off">
+                            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8 8l8 8M16 8l-8 8"></path>
+                                </svg>
+                            </button>
+                            <span class="search-shortcut">Enter</span>
+                        </div>
+                        <button id="searchBtn" type="button">搜索</button>
+                        <div class="search-recent" id="searchRecent" hidden>
+                            <div class="search-recent-head">
+                                <span>最近搜索</span>
+                                <button class="search-recent-clear" id="clearRecentSearch" type="button">清空</button>
+                            </div>
+                            <ul class="search-recent-list" id="searchRecentList"></ul>
+                        </div>
+                    </div>
+                    <div class="source-switch" id="sourceSwitch" role="group" aria-label="搜索平台">
+                        <button type="button" class="source-btn is-active" data-source="all">全网</button>
+                        <button type="button" class="source-btn" data-source="a">音源 A</button>
+                        <button type="button" class="source-btn" data-source="b">音源 B</button>
+                        <button type="button" class="source-btn" data-source="c">音源 C</button>
+                    </div>
+                    <div class="status-row" id="statusRow">
+                        <div class="status" id="status">输入关键词开始搜索</div>
+                        <div class="status-actions" id="statusActions" hidden>
+                            <button type="button" class="status-action primary" id="statusRetryBtn">重试</button>
+                            <button type="button" class="status-action" id="statusNextBtn">跳过这首</button>
+                            <button type="button" class="status-action" id="statusCopyBtn">复制诊断</button>
+                        </div>
+                        <div class="status-meta" id="statusMeta">全网聚合 · 实时搜索</div>
+                    </div>
+                </section>
+
+                <div id="homeContent">
+                    <section class="home-section resume-section" id="resumeSection" hidden>
+                        <div class="home-section-header">
+                            <div>
+                                <h2>接着听</h2>
+                                <span class="section-caption">上次听到这里</span>
+                            </div>
+                        </div>
+                        <button class="resume-card" id="resumeCard" type="button">
+                            <span class="resume-cover"><img id="resumeCover" alt="" loading="lazy"></span>
+                            <span class="resume-body">
+                                <span class="resume-title" id="resumeTitle">—</span>
+                                <span class="resume-sub" id="resumeSub">—</span>
+                                <span class="resume-track" aria-hidden="true"><i id="resumeFill"></i></span>
+                            </span>
+                            <span class="resume-cta">继续播放</span>
+                        </button>
+                    </section>
+
+                    <div class="home-section">
+                        <div class="home-section-header">
+                            <div>
+                                <h2>热门搜索</h2>
+                                <span class="section-caption">大家正在听</span>
+                            </div>
+                            <span class="section-count">12</span>
+                        </div>
+                        <div class="hot-search" id="hotSearchList"></div>
+                    </div>
+
+                    <div class="home-section">
+                        <div class="home-section-header">
+                            <div>
+                                <h2>为你推荐</h2>
+                                <span class="section-caption">精选歌单</span>
+                            </div>
+                            <span class="section-count">5</span>
+                        </div>
+                        <div class="home-scroll" id="playlistScroll"></div>
+                    </div>
+
+                    <div class="home-section">
+                        <div class="home-section-header">
+                            <div>
+                                <h2>新歌速递</h2>
+                                <span class="section-caption">刚刚上线</span>
+                            </div>
+                            <span class="section-count">12</span>
+                        </div>
+                        <div class="home-scroll home-scroll-compact" id="newsongScroll"></div>
+                    </div>
+                </div>
+
+                <div class="results-wrap" id="resultsWrap" style="display:none">
+                    <div class="source-filter" id="searchSourceFilter" hidden></div>
+                    <div class="results-head" id="searchResultsHead" aria-hidden="true">
+                        <span></span><span></span><span>歌曲</span><span>歌手</span><span>专辑</span><span class="head-dur">时长</span><span></span>
+                    </div>
+                    <ul class="results" id="searchResults" style="display:none"></ul>
+                </div>
+            </div>
+
+            <div class="tab-panel" data-panel="favorites" hidden>
+                <div class="page-head">
+                    <div class="eyebrow"><span class="eyebrow-mark">✦</span><span>LIBRARY</span><i></i><span>SAVED</span></div>
+                    <h1>我的收藏</h1>
+                    <p class="hero-copy">把喜欢的声音留在这里，随时回来听。</p>
+                </div>
+                <div class="status-row">
+                    <div class="status" id="favCount">共 0 首收藏</div>
+                    <div class="status-meta">本地保存</div>
+                </div>
+                <div class="fav-filter-row">
+                    <svg class="fav-filter-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+                    <input id="favFilter" type="text" placeholder="筛选收藏：歌名 / 歌手 / 专辑" autocomplete="off" aria-label="筛选收藏">
+                    <button class="fav-filter-clear" id="favFilterClear" type="button" hidden>清除</button>
+                </div>
+                <ul class="results" id="favoritesList"></ul>
+            </div>
+
+            <div class="tab-panel" data-panel="history" hidden>
+                <div class="page-head">
+                    <div class="eyebrow"><span class="eyebrow-mark">✦</span><span>HISTORY</span><i></i><span>RECENT</span></div>
+                    <h1>最近播放</h1>
+                    <p class="hero-copy">最近听过的歌，都在这儿。</p>
+                </div>
+                <div class="status-row">
+                    <div class="status" id="histCount">播放历史为空</div>
+                    <button class="text-btn danger" id="clearHistoryBtn" type="button">清空历史</button>
+                </div>
+                <ul class="results" id="historyList"></ul>
+            </div>
+        </div>
+    </main>
+</div>
+
+<button class="top-settings-btn" id="settingsBtn" type="button" title="设置" aria-label="打开设置" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 5.2 15.0 3.5 17.8 5.1 17.9 8.6 17.9 8.6 20.9 10.4 20.9 13.6 17.9 15.4 17.9 15.4 17.8 18.9 15.0 20.5 12.0 18.8 12.0 18.8 9.0 20.5 6.2 18.9 6.1 15.4 6.1 15.4 3.1 13.6 3.1 10.4 6.1 8.6 6.1 8.6 6.2 5.1 9.0 3.5 12.0 5.2Z" /><circle cx="12" cy="12" r="2.9" /></svg>
+</button>
+
+<nav class="mobile-nav" aria-label="移动导航">
+            <button class="tab-btn active" data-tab="search" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M21 21l-4.4-4.4" /></svg>
+                <span>发现</span>
+            </button>
+            <button class="tab-btn" data-tab="favorites" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.3-1.2C5.9 15.4 3 12.7 3 9.3 3 6.6 5.2 4.5 7.9 4.5c1.5 0 3 .7 4.1 2 1.1-1.3 2.6-2 4.1-2 2.7 0 4.9 2.1 4.9 4.8 0 3.4-2.9 6.1-7.7 10L12 20.5z" /></svg>
+                <span>收藏</span>
+            </button>
+            <button class="tab-btn" data-tab="history" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></svg>
+                <span>最近</span>
+            </button>
+            
+        </nav>
+
+    <div class="player">
+    <div class="player-left">
+        <button class="player-cover-btn" id="openFsBtn" title="点击展开全屏播放">
+            <div class="player-poster" id="playerPoster">
+                <span class="placeholder">♪</span>
+            </div>
+            <div class="player-info">
+                <div class="player-title idle" id="playerTitle">未播放</div>
+                <div class="player-artist" id="playerArtist"></div>
+            </div>
+        </button>
+    </div>
+
+    <div class="player-center">
+        <div class="player-controls">
+            <button class="ctrl-btn" id="playModeBtn" data-mode="list" title="列表循环" aria-label="播放模式">
+                <svg class="mode-icon mode-icon-list" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                </svg>
+                <svg class="mode-icon mode-icon-one" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13 15V9h-1l-2 1v1h1.5v4H13zm-1-11c-4.97 0-9 4.03-9 9h-2l3 3 3-3H5c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/>
+                </svg>
+                <svg class="mode-icon mode-icon-shuffle" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+                </svg>
+            </button>
+            <button class="ctrl-btn" id="prevBtn" aria-label="上一曲" disabled>
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="ctrl-btn play-main" id="playPauseBtn" aria-label="播放/暂停" disabled>
+                <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <button class="ctrl-btn" id="nextBtn" aria-label="下一曲" disabled>
+                <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+        </div>
+        <div class="player-progress">
+            <span id="currentTime">00:00</span>
+            <input type="range" id="progressBar" class="slider progress-slider" min="0" max="1000" value="0" disabled>
+            <span id="duration">00:00</span>
+        </div>
+    </div>
+
+    <div class="player-right">
+        <button class="icon-action-btn" id="queueBtn" title="播放队列" aria-label="播放队列" aria-haspopup="dialog" aria-controls="queuePanel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h12M4 12h12M4 18h8M18 8v9"/>
+                <circle cx="16" cy="17" r="2"/>
+            </svg>
+        </button>
+        <button class="icon-action-btn" id="retryBtn" title="重试当前歌曲：从头再换一轮音源" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/>
+            </svg>
+        </button>
+        <button class="icon-action-btn" id="downloadBtn" title="下载当前歌曲" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+            </svg>
+        </button>
+        <button class="icon-action-btn" id="fsToggleBtn" title="全屏播放 (F)" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+            </svg>
+        </button>
+        <div class="quality-dropdown" id="qualityDropdown">
+            <button class="quality-btn" id="qualityBtn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="quality-label" id="qualityLabel">标准</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="quality-menu" id="qualityMenu" role="listbox">
+                <button class="quality-option active" data-value="standard" role="option">标准</button>
+                <button class="quality-option" data-value="higher" role="option">较高</button>
+                <button class="quality-option" data-value="exhigh" role="option">极高</button>
+                <button class="quality-option" data-value="lossless" role="option">无损</button>
+                <button class="quality-option" data-value="hires" role="option">Hi-Res</button>
+                <button class="quality-option" data-value="jymaster" role="option">超清母带</button>
+                <button class="quality-option" data-value="spatial" role="option">3D 环绕</button>
+            </div>
+        </div>
+        <div class="volume-wrap">
+            <button class="vol-btn" id="volBtn" type="button" title="点击静音 / 恢复" aria-label="静音开关" data-vol-state="high">
+                <svg class="vol-icon-high" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg class="vol-icon-low" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"/>
+                </svg>
+                <svg class="vol-icon-mute" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+            </button>
+            <input type="range" id="volumeBar" class="slider volume-slider" min="0" max="100" value="100">
+            <div class="vol-popover" id="volPopover" role="dialog" aria-label="音量调节">
+                <div class="vol-popover-head">
+                    <span class="vol-popover-label">音量</span>
+                    <span class="vol-popover-pct" id="volPopoverPct">100%</span>
+                    <button class="vol-btn vol-popover-mute" id="volPopoverMute" type="button" title="静音 / 恢复" aria-label="静音开关" data-vol-state="high">
+                        <svg class="vol-icon-high" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                        <svg class="vol-icon-low" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"/></svg>
+                        <svg class="vol-icon-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                    </button>
+                </div>
+                <input type="range" id="volPopoverBar" class="slider vol-popover-slider" min="0" max="100" value="100" aria-label="音量">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="queue-panel" id="queuePanel" role="dialog" aria-label="播放队列" hidden>
+    <div class="queue-head">
+        <div class="queue-head-text">
+            <span class="queue-title">播放队列</span>
+            <span class="queue-count" id="queueCount">空</span>
+        </div>
+        <button class="queue-current-btn" id="queueCurrentBtn" type="button" hidden>回到当前</button>
+        <button class="queue-close" id="queueClose" type="button" aria-label="关闭播放队列">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+    </div>
+    <div class="queue-search" id="queueSearchWrap" hidden>
+        <input class="queue-search-input" id="queueSearchInput" type="text" placeholder="找歌名/歌手，空格分词，-词排除" inputmode="search" autocomplete="off">
+        <button class="queue-search-clear" id="queueSearchClear" type="button" aria-label="清空队列筛选" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+    </div>
+    <div class="queue-filter-note" id="queueFilterNote" hidden>
+        <span class="queue-filter-note-text" id="queueFilterNoteText"></span>
+        <button class="queue-filter-note-btn" id="queueFilterLocate" type="button">回到它</button>
+    </div>
+    <div class="queue-list" id="queueList"></div>
+    <div class="queue-foot" id="queueFoot">
+        <span class="queue-foot-tip" id="queueFootTip">拖动排序在当前列表记住 · 点歌直接切 · Alt+↑↓ 移动</span>
+        <button class="queue-reset-btn" id="queueResetOrderBtn" type="button" hidden>恢复默认</button>
+    </div>
+</div>
+
+<div class="fullscreen" id="fullscreen">
+    <div class="fs-bg" id="fsBg"></div>
+    <div class="fs-content">
+        <button class="fs-close" id="fsClose" aria-label="关闭全屏" title="关闭全屏 (Esc)">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+        <div class="fs-header">
+            <div class="fs-header-title" id="fsHeaderTitle">正在播放</div>
+        </div>
+
+        <div class="fs-body" id="fsBody">
+            <div class="fs-left">
+                <div class="fs-cover-wrap" id="fsCover">
+                    <span class="placeholder">♪</span>
+                </div>
+                <div class="fs-song-info">
+                    <div class="fs-title idle" id="fsTitle">未播放</div>
+                    <div class="fs-artist" id="fsArtist"></div>
+                </div>
+            </div>
+            <div class="fs-right">
+                <div class="fs-lyric" id="fsLyric">
+                    <div class="fs-lyric-inner" id="fsLyricInner">
+                        <div class="lyric-line no-lyric">暂无歌词</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fs-footer">
+            <div class="fs-progress">
+                <span id="fsCurrentTime">00:00</span>
+                <input type="range" id="fsProgressBar" class="slider progress-slider" min="0" max="1000" value="0" disabled>
+                <span id="fsDuration">00:00</span>
+            </div>
+
+            <div class="fs-controls-row">
+                <div class="fs-controls-side fs-controls-left">
+                    <button class="ctrl-btn fs-mode-btn" id="fsModeBtn" data-mode="list" title="列表循环" aria-label="播放模式">
+                        <svg class="mode-icon mode-icon-list" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                        </svg>
+                        <svg class="mode-icon mode-icon-one" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13 15V9h-1l-2 1v1h1.5v4H13zm-1-11c-4.97 0-9 4.03-9 9h-2l3 3 3-3H5c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/>
+                        </svg>
+                        <svg class="mode-icon mode-icon-shuffle" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
+                        </svg>
+                    </button>
+                    <button class="ctrl-btn fs-download-btn" id="fsDownloadBtn" title="下载当前歌曲" aria-label="下载当前歌曲" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="fs-controls-center">
+                    <button class="ctrl-btn" id="fsPrevBtn" aria-label="上一曲" disabled>
+                        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button class="ctrl-btn play-main" id="fsPlayPauseBtn" aria-label="播放/暂停" disabled>
+                        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="fsNextBtn" aria-label="下一曲" disabled>
+                        <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                    </button>
+                </div>
+
+                <div class="fs-controls-side fs-controls-right">
+                    <div class="fs-select-wrap" id="fsSpeedWrap">
+                        <button class="fs-select-btn" id="fsSpeedBtn" title="播放倍速">1.0x</button>
+                        <div class="fs-select-menu" id="fsSpeedMenu">
+                            <button class="fs-select-option" data-speed="0.5">0.5x</button>
+                            <button class="fs-select-option" data-speed="0.75">0.75x</button>
+                            <button class="fs-select-option active" data-speed="1">1.0x</button>
+                            <button class="fs-select-option" data-speed="1.25">1.25x</button>
+                            <button class="fs-select-option" data-speed="1.5">1.5x</button>
+                            <button class="fs-select-option" data-speed="2">2.0x</button>
+                        </div>
+                    </div>
+
+                    <div class="fs-select-wrap" id="fsQualityWrap">
+                        <button class="fs-select-btn" id="fsQualityBtn" title="音质">标准</button>
+                        <div class="fs-select-menu" id="fsQualityMenu">
+                            <button class="fs-select-option active" data-value="standard">标准</button>
+                            <button class="fs-select-option" data-value="higher">较高</button>
+                            <button class="fs-select-option" data-value="exhigh">极高</button>
+                            <button class="fs-select-option" data-value="lossless">无损</button>
+                            <button class="fs-select-option" data-value="hires">Hi-Res</button>
+                            <button class="fs-select-option" data-value="jymaster">超清母带</button>
+                            <button class="fs-select-option" data-value="spatial">3D 环绕</button>
+                        </div>
+                    </div>
+
+
+                    <div class="fs-volume-wrap">
+                        <button class="fs-volume-btn" id="fsVolBtn" type="button" title="点击静音 / 恢复" data-vol-state="high">
+                            <svg class="vol-icon-high" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                            </svg>
+                            <svg class="vol-icon-low" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"/>
+                            </svg>
+                            <svg class="vol-icon-mute" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                            </svg>
+                        </button>
+                        <input type="range" id="fsVolumeBar" class="slider fs-volume-slider" min="0" max="100" value="100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fs-mv-layer" id="fsMvLayer">
+        <button class="mv-close" id="mvClose" aria-label="关闭 MV">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+        <video id="mvVideo" playsinline controls preload="none"></video>
+        <div class="mv-hint" id="mvHint">该歌曲暂无 MV</div>
+    </div>
+</div>
+
+<div class="modal" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-content">
+        <div class="modal-kicker">RESTORE</div>
+        <h3 id="backupModalTitle">导入备份</h3>
+        <div class="modal-desc" id="backupSummary">正在读取备份…</div>
+        <div class="modal-actions">
+            <button class="modal-btn ghost" id="backupCancelBtn" type="button">取消</button>
+            <button class="modal-btn primary" id="backupConfirmBtn" type="button">合并导入</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-content">
+        <div class="modal-kicker">IMPORT</div>
+        <h3 id="importTitle">导入歌单</h3>
+        <div class="modal-desc">粘贴歌单 ID 或分享链接，例如：<br>17974232915 或 https://example.com/playlist?id=xxx</div>
+        <input type="text" id="playlistInput" placeholder="歌单 ID 或链接" autocomplete="off">
+        <div class="modal-actions">
+            <button class="modal-btn ghost" id="importCancel" type="button">取消</button>
+            <button class="modal-btn primary" id="importConfirm" type="button">导入</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-content settings-content">
+        <div class="settings-head">
+            <div>
+                <div class="modal-kicker">SETTINGS</div>
+                <h3 id="settingsTitle">设置</h3>
+            </div>
+            <button class="settings-close" id="settingsClose" type="button" aria-label="关闭设置">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg>
+            </button>
+        </div>
+
+
+        <section class="settings-section" aria-labelledby="lookSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="lookSectionTitle">外观自定义</div>
+                <span class="settings-badge" id="lookPresetBadge">原版</span>
+            </div>
+            <div class="look-presets" role="group" aria-label="外观预设">
+                <button class="look-preset" data-preset="pure" type="button">素白</button>
+                <button class="look-preset" data-preset="frost" type="button">雾蓝</button>
+                <button class="look-preset" data-preset="paper" type="button">极简白</button>
+                <button class="look-preset" data-preset="sand" type="button">暖沙</button>
+                <button class="look-preset" data-preset="vinyl" type="button">深夜黑胶</button>
+                <button class="look-preset" data-preset="midnight" type="button">午夜蓝</button>
+            </div>
+
+            <div class="look-row look-theme-row">
+                <span class="look-key">明暗</span>
+                <div class="theme-choice-group look-theme-group" role="group" aria-label="外观模式">
+                    <button class="theme-choice" data-theme-choice="light" type="button" aria-pressed="false">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v2M8 12.8v2M1.2 8h2M12.8 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M12.8 3.2l-1.4 1.4M4.6 11.4l-1.4 1.4"/></svg>
+                        <span>浅色</span>
+                    </button>
+                    <button class="theme-choice" data-theme-choice="dark" type="button" aria-pressed="false">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.4 5.4 0 0 1 6.4 2.8 6 6 0 1 0 13.2 9.6z"/></svg>
+                        <span>深色</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="look-row">
+                <span class="look-key">主色</span>
+                <div class="look-swatches" id="accentSwatches" role="group" aria-label="主色">
+                    <button type="button" data-accent="#4d6bfe" aria-label="蓝" style="--sw:#4d6bfe"></button>
+                    <button type="button" data-accent="#5f7d6b" aria-label="松绿" style="--sw:#5f7d6b"></button>
+                    <button type="button" data-accent="#b4623a" aria-label="砖红" style="--sw:#b4623a"></button>
+                    <button type="button" data-accent="#d8b26c" aria-label="暖金" style="--sw:#d8b26c"></button>
+                    <button type="button" data-accent="#9a6bc4" aria-label="紫" style="--sw:#9a6bc4"></button>
+                    <button type="button" data-accent="#3f8fa8" aria-label="青" style="--sw:#3f8fa8"></button>
+                </div>
+                <input class="look-hex" id="accentHex" type="text" maxlength="7" placeholder="#4d6bfe" aria-label="自定义主色，输入井号加六位色值">
+            </div>
+
+            <div class="look-row">
+                <span class="look-key">界面缩放</span>
+                <input class="settings-range look-range" id="uiScaleRange" type="range" min="85" max="115" step="5" value="100" aria-label="界面缩放">
+                <span class="look-value" id="uiScaleBadge">100%</span>
+            </div>
+
+            <div class="look-row">
+                <span class="look-key">背景氛围</span>
+                <input class="settings-range look-range" id="ambientRange" type="range" min="0" max="100" step="5" value="100" aria-label="背景氛围强度">
+                <span class="look-value" id="ambientBadge">100%</span>
+            </div>
+
+            <div class="look-row">
+                <span class="look-key">圆角</span>
+                <div class="look-seg" id="cornersGroup" role="group" aria-label="圆角">
+                    <button type="button" data-radius="0.6">方一点</button>
+                    <button type="button" data-radius="1">标准</button>
+                    <button type="button" data-radius="1.25">圆润</button>
+                </div>
+            </div>
+
+            <div class="look-row look-row-switches">
+                <span class="look-key">毛玻璃</span>
+                <button class="look-switch" id="glassToggle" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>开</span></button>
+                <span class="look-key look-key-right">动效</span>
+                <button class="look-switch" id="motionToggle" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>开</span></button>
+            </div>
+
+            <button class="settings-reset" id="appearanceReset" type="button">恢复默认外观</button>
+            <p class="settings-note">全部即时生效并记住。点预设会整组替换；单独拖某一项，只改那一项。</p>
+        </section>
+
+        <section class="settings-section" aria-labelledby="lyricSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="lyricSectionTitle">歌词显示</div>
+                <span class="settings-badge" id="lyricScaleBadge">100%</span>
+            </div>
+            <div class="settings-range-row">
+                <span class="settings-range-bound">80%</span>
+                <input class="settings-range" id="lyricScaleRange" type="range" min="80" max="140" step="5" value="100" aria-labelledby="lyricSectionTitle" aria-valuetext="100%">
+                <span class="settings-range-bound">140%</span>
+            </div>
+            <div class="look-row look-row-switches">
+                <span class="look-key">歌词翻译</span>
+                <button class="look-switch" id="lyricTransToggle" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>开</span></button>
+                <span class="look-key look-key-right">自动隐藏</span>
+                <button class="look-switch" id="lyricIdleToggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>关</span></button>
+            </div>
+            <div class="look-row">
+                <span class="look-key">歌词偏移</span>
+                <input class="settings-range look-range" id="lyricOffsetRange" type="range" min="-5" max="5" step="0.1" value="0" aria-label="歌词时间偏移">
+                <span class="look-value" id="lyricOffsetBadge">0.0s</span>
+            </div>
+            <p class="settings-note">只影响全屏歌词和桌面歌词。字号拉大后可视行数会减少；打开自动隐藏后，播放时 3 秒不动鼠标会收起顶栏和底栏，动一下鼠标立即回来。歌词比声音早或晚时，用「歌词偏移」微调：负数让歌词提前，正数让歌词延后。</p>
+        </section>
+
+        <section class="settings-section" aria-labelledby="desktopLyricTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="desktopLyricTitle">桌面歌词</div>
+                <span class="settings-badge" id="desktopLyricBadge">关</span>
+            </div>
+            <div class="look-row look-row-switches">
+                <span class="look-key">置顶小窗</span>
+                <button class="look-switch" id="desktopLyricToggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>关</span></button>
+            </div>
+            <p class="settings-note">在屏幕底部开一个独立置顶小窗，显示当前歌词、译文和下一句。拖动顶部可换位置，点右上角 × 关闭；主窗口切歌、暂停、调歌词偏移都会同步过去。小窗不写系统盘，关掉它不会退出听澜。</p>
+        </section>
+
+        <section class="settings-section" aria-labelledby="orbitSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="orbitSectionTitle">3D 环绕速度</div>
+                <span class="settings-badge" id="orbitSpeedBadge">6.0 秒/圈</span>
+            </div>
+            <div class="settings-range-row">
+                <span class="settings-range-bound">5 秒</span>
+                <input class="settings-range" id="orbitSpeedRange" type="range" min="5" max="8" step="0.5" value="6" aria-labelledby="orbitSectionTitle" aria-valuetext="6.0 秒一圈">
+                <span class="settings-range-bound">8 秒</span>
+            </div>
+            <p class="settings-note">Pro 功能。声源绕头一圈的时间：调到 5 秒更利落，8 秒更舒缓；只影响 3D 环绕音质。</p>
+        </section>
+
+        <section class="settings-section" aria-labelledby="sleepSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="sleepSectionTitle">睡眠定时</div>
+                <span class="settings-badge" id="sleepBadge">关闭</span>
+            </div>
+            <div class="sleep-choices" role="group" aria-label="睡眠定时时长">
+                <button class="sleep-chip is-active" data-min="0" type="button">关闭</button>
+                <button class="sleep-chip" data-min="15" type="button">15 分钟</button>
+                <button class="sleep-chip" data-min="30" type="button">30 分钟</button>
+                <button class="sleep-chip" data-min="60" type="button">60 分钟</button>
+                <button class="sleep-chip" data-min="90" type="button">90 分钟</button>
+            </div>
+            <p class="settings-note" id="sleepNote">到点自动暂停播放，程序不会关。适合睡前听歌、放着音乐睡着的情况。</p>
+        </section>
+
+        <section class="settings-section shortcuts-section" aria-labelledby="shortcutsSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="shortcutsSectionTitle">快捷键</div>
+                <span class="settings-badge">键盘</span>
+            </div>
+            <div class="shortcut-grid">
+                <span>播放/暂停 <kbd>空格</kbd></span>
+                <span>快进/快退 5 秒 <kbd>← →</kbd></span>
+                <span>快进/快退 30 秒 <kbd>Shift + ← →</kbd></span>
+                <span>上一首/下一首 <kbd>Ctrl + ← →</kbd></span>
+                <span>音量 ±5% <kbd>↑ ↓</kbd></span>
+                <span>静音 <kbd>M</kbd></span>
+                <span>全屏歌词 <kbd>F</kbd></span>
+                <span>搜索框 <kbd>/</kbd></span>
+                <span>下载当前歌曲 <kbd>D</kbd></span>
+                <span>收起/展开侧栏 <kbd>Ctrl + B</kbd></span>
+            </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="downloadSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="downloadSectionTitle">下载位置</div>
+                <span class="settings-badge" id="settingsBadge">默认</span>
+            </div>
+            <div class="settings-path" id="settingsPath" aria-live="polite">读取中…</div>
+            <p class="settings-note">歌曲会保存到这里。为了保持便携，不能选择 C 盘或系统盘。</p>
+            <div class="settings-actions">
+                <button class="modal-btn primary" id="chooseDownloadDirBtn" type="button">选择文件夹</button>
+                <button class="modal-btn ghost" id="openDownloadDirBtn" type="button">打开文件夹</button>
+            </div>
+            <button class="settings-reset" id="resetDownloadDirBtn" type="button">恢复默认位置</button>
+        </section>
+
+        <section class="settings-section" aria-labelledby="backupSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="backupSectionTitle">数据备份</div>
+                <span class="settings-badge" id="backupBadge">本地 JSON</span>
+            </div>
+            <div class="settings-path" id="backupPath" aria-live="polite">备份会保存到 downloads 目录</div>
+            <p class="settings-note">把收藏、播放历史、续播位置、最近搜索导出成一个 JSON 文件，换电脑或重装前先存一份；导入只做合并，不覆盖现有数据。备份只落在本文件夹，不写系统盘。</p>
+            <div class="settings-actions">
+                <button class="modal-btn primary" id="exportBackupBtn" type="button">导出备份</button>
+                <button class="modal-btn ghost" id="importBackupBtn" type="button">导入备份</button>
+            </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="searchCacheSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="searchCacheSectionTitle">搜索缓存</div>
+                <span class="settings-badge" id="searchCacheBadge">空</span>
+            </div>
+            <div class="settings-path" id="searchCachePath" aria-live="polite">还没有缓存任何关键词</div>
+            <p class="settings-note">同一个关键词搜过一次后，10 分钟内再搜会直接出上次结果；断网时也能靠它看离线结果。只存歌名、歌手、专辑、封面、时长和平台，不存播放地址和音频。超过 7 天的旧缓存会自动清掉，最多保留 20 组。</p>
+            <div class="settings-actions">
+                <button class="modal-btn ghost" id="pruneSearchCacheBtn" type="button">清理过期</button>
+                <button class="modal-btn ghost" id="clearSearchCacheBtn" type="button">清空缓存</button>
+            </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="diagSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="diagSectionTitle">播放诊断</div>
+                <span class="settings-badge" id="diagBadge">自动记录</span>
+            </div>
+            <div class="settings-path" id="diagPath" aria-live="polite">data\logs\play-diagnose.log</div>
+            <p class="settings-note">每次播放和 3D 环绕失败都会追加一行，只记歌曲、音质、域名和原因，不记完整下载地址。播不出来时先点播放条上的「复制诊断」发我；日志超过 2 MB 自动滚成 .1，不会占满磁盘。</p>
+            <div class="settings-actions">
+                <button class="modal-btn ghost" id="openDiagDirBtn" type="button">打开日志文件夹</button>
+                <button class="modal-btn ghost" id="clearDiagBtn" type="button">清空日志</button>
+            </div>
+        </section>
+
+        <section class="settings-section changelog-section" aria-labelledby="changelogSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="changelogSectionTitle">更新日志</div>
+                <span class="settings-badge" id="changelogBadge">v1.13.16 · 电脑端</span>
+                <button class="changelog-toggle" id="changelogToggle" type="button" aria-expanded="false" aria-controls="changelogBody">展开</button>
+            </div>
+            <p class="settings-note changelog-hint" id="changelogHint">从 v1.0.0 到当前版，共 107 个版本，倒序排列；按电脑端 / 安卓端标注。</p>
+            <div class="changelog-body" id="changelogBody" hidden>
+                <div class="changelog-list" id="changelogList" role="list" aria-label="版本更新日志"></div>
+            </div>
+        </section>
+
+        <div class="settings-footer" id="settingsFooter">版本 v1.13.16 · 电脑端 · 播放记录和收藏仍保存在程序 data 目录</div>
+    </div>
+</div>
+
+<div class="download-tray" id="downloadTray" hidden aria-label="下载任务" role="group">
+    <div class="download-tray-head">
+        <div class="download-tray-title-wrap">
+            <span class="download-tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.4v11.6M6.7 9.8 12 15.2 17.3 9.8" /><path d="M4.4 19.9h15.2" /></svg>
+            </span>
+            <div class="download-tray-copy">
+                <div class="download-tray-name" id="downloadTrayName">正在下载</div>
+                <div class="download-tray-meta" id="downloadTrayMeta">准备中…</div>
+            </div>
+        </div>
+        <span class="download-tray-percent" id="downloadTrayPercent">0%</span>
+    </div>
+    <div class="download-track" aria-hidden="true"><div class="download-track-fill" id="downloadTrayBar"></div></div>
+    <div class="download-tray-foot">
+        <span class="download-tray-state" id="downloadTrayState">准备下载</span>
+        <div class="download-tray-actions">
+            <button class="download-action" id="downloadTrayCancel" type="button">取消</button>
+            <button class="download-action" id="downloadTrayRetry" type="button" hidden>重试</button>
+            <button class="download-action" id="downloadTrayOpen" type="button" hidden>打开文件夹</button>
+            <button class="download-tray-close" id="downloadTrayClose" type="button" aria-label="关闭下载任务" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script src="shell.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 文件名 | `听澜-v1.13.16-干净版.zip` |
+| 文件名 | `tinglan-v1.13.16-clean.zip` |
 | 大小 | 约 87 MB |
 | SHA-256 | `f5e2457dc845f94b6a3e04a47b1c9a229fd5fdd31ce8c504cda56389235b1e73` |
 | 运行时 | Electron，绿色版 |
@@ -18,7 +18,7 @@
 附件上线后用下面的命令核对校验值：
 
 ```powershell
-Get-FileHash .\听澜-v1.13.16-干净版.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
 ```
 
 ## 安装
