@@ -12,7 +12,7 @@ const portableRoot = path.dirname(app.getPath('exe'));
 // 硬性拒绝从 C 盘运行：便携包要求解压到 D/E 等非系统盘，
 // 避免为了“便携”反而把 data/cache/temp 写回 C 盘。
 if (process.platform === 'win32' && portableRoot.slice(0, 2).toUpperCase() === 'C:') {
-    dialog.showErrorBox('请先把文件夹移到 D 盘或 E 盘', '这是便携版，不能从 C 盘运行。请把整个 听澜-Portable-Win7 文件夹移动到 D 盘或 E 盘后再双击 听澜.exe。');
+    dialog.showErrorBox('请先把文件夹移到 D 盘或 E 盘', '这是便携版，不能从 C 盘运行。请把整个「听澜」文件夹移动到 D 盘或 E 盘后再双击 听澜.exe。');
     process.exit(0);
 }
 
@@ -185,10 +185,15 @@ let appearance = sanitizeAppearance(readSettings().appearance);
 // 深色预设（深夜黑胶 / 午夜蓝）用黑底白标，浅色预设用白底黑标，保证任务栏里始终能和系统底色分开。
 const DARK_PRESETS = ['vinyl', 'midnight'];
 function windowIconPath(preset) {
-    // Windows 用多尺寸 ico（任务栏/Alt-Tab 各档都清晰）；其它平台用 256 png（ico 在 Linux 上读不出来）。
+    // Windows 用多尺寸 ico（任务栏/Alt-Tab 各档都清晰）；其它平台优先 256 png。
+    // 仓库只保留 ico 时，不能让非 Windows 分支拿到不存在的 png，按候选顺序回落到实际存在的文件。
     const base = DARK_PRESETS.indexOf(preset) >= 0 ? 'icon-dark' : 'icon-light';
-    const file = process.platform === 'win32' ? base + '.ico' : base + '.png';
-    return path.join(__dirname, file);
+    const order = process.platform === 'win32' ? ['.ico', '.png'] : ['.png', '.ico'];
+    for (let i = 0; i < order.length; i++) {
+        const candidate = path.join(__dirname, base + order[i]);
+        try { if (fs.existsSync(candidate)) return candidate; } catch (e) {}
+    }
+    return path.join(__dirname, base + order[0]);
 }
 function applyWindowIcon(win) {
     if (!win || win.isDestroyed()) return;
