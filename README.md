@@ -4,7 +4,7 @@
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
-**当前版本：v1.13.17**（2026-12-19）
+**当前版本：v1.13.17**（2026-12-19）· [更新日志](CHANGELOG.md)
 
 ## 下载
 
@@ -99,6 +99,7 @@ Get-FileHash .\tinglan-v1.13.17-clean.zip -Algorithm SHA256
 src/               应用层源码：适配层、窗口外壳、主题、桌面歌词窗
 config/            sources.json 空模板样例
 docs/index.html   跳转到最新 Release 页
+CHANGELOG.md      各版本变更记录
 dist/              打包产物放这里，不进版本库
 ```
 
