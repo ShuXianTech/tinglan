@@ -4373,6 +4373,7 @@
     // ============ 更新日志（设置里那一栏） ============
     // 只放一句话摘要；完整说明在项目的更新日志文档里。
     const VERSION_LOG = [
+        ["v1.13.18","12-19","电脑端：界面上的版本号改成从更新日志自动读取，不再写死在页面里；修掉上一版界面仍显示 v1.13.16 的问题。"],
         ["v1.13.17","12-19","只有 C 盘的单分区电脑不再被拦在启动前：放在系统盘先弹一次风险提示，选「仍然继续」即以本文件夹 data 目录运行，选择会记住；解压在不可写目录时数据和缓存自动回落到 %LOCALAPPDATA%\\听澜。修掉报错框里写死的旧文件夹名，窗口图标在缺 png 时按实际存在的文件回落。"],
         ["v1.13.16","12-18","Pro 功能全部开放：3D 环绕和环绕速度调节不再需要授权码，免费可用；移除设置里的授权面板、机器码和激活流程，主进程不再保留授权校验代码。"],
         ["v1.13.15","12-14","彻底清掉代码里剩下的第三方来源代号：内部统一改成 a/b/c，界面、筛选按钮、列表角标、搜索缓存键全部跟着换。旧收藏、播放记录、续播位置在读取时自动迁移成新代号，不用手动清数据。顺带修掉「来源 B 备份结果把数组下标当成来源」的老问题。"],
@@ -4486,6 +4487,18 @@
         ["v1.1.0","11-29","搜索结果表头 + 匿名音源兜底"],
         ["v1.0.0","11-28","首版：搜索 / 播放 / 收藏 / 历史 / 下载 / 全屏歌词"],
     ];
+
+    // 界面上的版本号一律取自更新日志首条，避免页面里写死后与版本脱节
+    function syncVersionLabels() {
+        const cur = (VERSION_LOG[0] && VERSION_LOG[0][0]) || '';
+        if (!cur) return;
+        const badge = document.getElementById('versionBadge');
+        if (badge) badge.textContent = cur;
+        const foot = document.getElementById('settingsFooter');
+        if (foot) foot.textContent = '版本 ' + cur + ' · 电脑端 · 播放记录和收藏仍保存在程序 data 目录';
+        const cbadge = document.getElementById('changelogBadge');
+        if (cbadge) cbadge.textContent = cur + ' · 电脑端';
+    }
 
     function setChangelogExpanded(expanded) {
         const body = $('changelogBody');
@@ -6032,6 +6045,7 @@
         }).catch(function () { window.TL_SYS = { tier: 'other', lite: false }; });
     }
     // ============ 初始化 ============
+    syncVersionLabels();
     pruneSearchCache();
     refreshSearchCacheInfo();
     renderFavorites();
