@@ -1,6 +1,6 @@
 # 听澜 v1.13.16
 
-2026-12-18 · Windows 便携版 · 86.6 MB（90,834,456 字节）
+2026-12-18 · Windows 便携版 · 86.1 MB（90,302,630 字节）
 
 ## 下载
 
@@ -9,7 +9,7 @@
 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.16
 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.16/tinglan-v1.13.16-clean.zip
 
-SHA-256：`f5e2457dc845f94b6a3e04a47b1c9a229fd5fdd31ce8c504cda56389235b1e73`
+SHA-256：`d1dea5f5ce363e3b6b40c7b3ecf12b24b2f3467177f9933b9398c8d3363bd831`
 
 ## 变更
 
