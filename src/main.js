@@ -9,14 +9,45 @@ const { pathToFileURL } = require('url');
 // 不写 %APPDATA%、%LOCALAPPDATA% 或系统缓存目录。
 const portableRoot = path.dirname(app.getPath('exe'));
 
-// 硬性拒绝从 C 盘运行：便携包要求解压到 D/E 等非系统盘，
-// 避免为了“便携”反而把 data/cache/temp 写回 C 盘。
-if (process.platform === 'win32' && portableRoot.slice(0, 2).toUpperCase() === 'C:') {
-    dialog.showErrorBox('请先把文件夹移到 D 盘或 E 盘', '这是便携版，不能从 C 盘运行。请把整个「听澜」文件夹移动到 D 盘或 E 盘后再双击 听澜.exe。');
-    process.exit(0);
-}
+// 放在系统盘不再硬性拒绝：只有 C 盘的单分区电脑很常见，拦住等于软件直接不可用。
+// 启动后弹一次风险确认（选择记在 settings.json 的 cDriveAck），选「仍然继续」就以包内 data 目录运行。
+const systemDriveRoot = (function () {
+    const drive = String(process.env.SystemDrive || 'C:').toUpperCase().replace(/[\\/]+$/, '');
+    return drive + path.sep;
+})();
+const onSystemDrive = process.platform === 'win32' &&
+    path.parse(portableRoot).root.toUpperCase() === systemDriveRoot.toUpperCase();
 
-const dataDir = path.join(portableRoot, 'data');
+// 包目录不可写（解在 Program Files、只读盘、被安全软件拦截）时回落到用户目录，
+// 同样不拒绝启动——单分区电脑没有第二个盘可挪。
+let storageRoot = portableRoot;
+let storageFallback = false;
+(function chooseStorageRoot() {
+    try {
+        const probe = path.join(portableRoot, 'data');
+        fs.mkdirSync(probe, { recursive: true });
+        fs.accessSync(probe, fs.constants.W_OK);
+        // Windows 的 ACL 判定有时和实际写入不一致，直接写一个探针文件更准。
+        const probeFile = path.join(probe, '.write-probe');
+        fs.writeFileSync(probeFile, '1', 'utf8');
+        fs.unlinkSync(probeFile);
+        return;
+    } catch (e) {}
+    try {
+        const base = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
+        const fallback = path.join(base, '听澜');
+        const probe = path.join(fallback, 'data');
+        fs.mkdirSync(probe, { recursive: true });
+        fs.accessSync(probe, fs.constants.W_OK);
+        const probeFile = path.join(probe, '.write-probe');
+        fs.writeFileSync(probeFile, '1', 'utf8');
+        fs.unlinkSync(probeFile);
+        storageRoot = fallback;
+        storageFallback = true;
+    } catch (e) {}
+})();
+
+const dataDir = path.join(storageRoot, 'data');
 const tempDir = path.join(dataDir, 'temp');
 const cacheDir = path.join(dataDir, 'cache');
 const crashDir = path.join(dataDir, 'crash');
@@ -24,7 +55,7 @@ const crashDir = path.join(dataDir, 'crash');
 // response that Web Audio treats as cross-origin-tainted. Clear it once.
 const spatialCacheFlag = path.join(dataDir, '.spatial-cache-cleared-v126');
 const settingsFile = path.join(dataDir, 'settings.json');
-const defaultDownloadDir = path.join(portableRoot, 'downloads');
+const defaultDownloadDir = path.join(storageRoot, 'downloads');
 // 第三方接口从 data/sources.json 读，不再写死在包里。
 // 文件缺失时生成一份空模板，对应功能自动降级为"未配置"。
 const sourcesFile = path.join(dataDir, 'sources.json');
@@ -114,14 +145,16 @@ for (const dir of [dataDir, tempDir, cacheDir, crashDir, logDir, defaultDownload
     try { fs.mkdirSync(dir, { recursive: true }); } catch (e) {}
 }
 
-// 如果便携目录不可写（只读盘、权限被安全软件拦截），明确提示，
-// 不要等到 Chromium 自己报一个难以理解的缓存错误。
+// 可写性已在上面的 chooseStorageRoot 阶段处理（包目录不可写时数据已转到 %LOCALAPPDATA%\听澜）。
+// 这里只复核一次，失败也只记日志，不再拦启动。
 try {
     fs.accessSync(dataDir, fs.constants.W_OK);
     fs.accessSync(downloadDir, fs.constants.W_OK);
 } catch (e) {
-    dialog.showErrorBox('便携目录不可写', '程序需要在本文件夹内创建 data 和 downloads 目录。请把整个文件夹移到 D 盘或 E 盘，或检查文件夹权限/安全软件拦截。');
-    process.exit(0);
+    try { console.error('[听澜] 数据目录不可写：' + (e && e.message)); } catch (_) {}
+}
+if (storageFallback) {
+    try { console.error('[听澜] 包目录不可写，数据目录回落到 ' + dataDir); } catch (_) {}
 }
 
 function appendCrashLog(label, detail) {
@@ -204,12 +237,17 @@ function applyWindowIcon(win) {
     }
 }
 
-function writeSettings(nextDownloadDir, nextAppearance) {
+function writeSettings(nextDownloadDir, nextAppearance, overrides) {
     const tmp = settingsFile + '.tmp';
+    const previous = readSettings();
+    const ack = (overrides && Object.prototype.hasOwnProperty.call(overrides, 'cDriveAck'))
+        ? overrides.cDriveAck === true
+        : previous.cDriveAck === true;
     const payload = JSON.stringify({
         version: 1,
         downloadDir: nextDownloadDir,
-        appearance: sanitizeAppearance(nextAppearance || appearance)
+        appearance: sanitizeAppearance(nextAppearance || appearance),
+        cDriveAck: ack
     }, null, 2);
     fs.writeFileSync(tmp, payload, 'utf8');
     try {
@@ -237,7 +275,8 @@ function normalizeDownloadDir(value) {
     let resolved;
     try { resolved = fs.realpathSync(path.resolve(raw)); } catch (e) { return ''; }
     if (resolved.length > 240) return '';
-    if (isSystemDrivePath(resolved)) return '';
+    // 程序本身就在系统盘（单分区电脑）时，不能再要求下载目录避开系统盘。
+    if (isSystemDrivePath(resolved) && !onSystemDrive) return '';
     const protectedData = path.resolve(dataDir);
     if (resolved === path.resolve(portableRoot) || resolved === protectedData || resolved.startsWith(protectedData + path.sep)) return '';
     try {
@@ -656,6 +695,34 @@ if (!gotLock) {
     }
 
     app.whenReady().then(async () => {
+        // 系统盘启动：弹一次风险确认，不硬拦。选择记进 settings.json，之后不再打扰。
+        if (onSystemDrive && readSettings().cDriveAck !== true) {
+            let choice = 0;
+            try {
+                choice = dialog.showMessageBoxSync({
+                    type: 'warning',
+                    title: '听澜正在系统盘运行',
+                    message: '听澜现在放在系统盘（' + String(process.env.SystemDrive || 'C:').replace(/[\\/]+$/, '') + '）里。',
+                    detail: '便携版推荐放在 D 盘或 E 盘；只有 C 盘的电脑也可以直接用，但要注意：\n\n'
+                        + '· 收藏、设置、缓存、下载都会写在这个文件夹里，重装系统或格式化会一起删掉；\n'
+                        + '· 系统盘空间紧张时，缓存和下载会占它的空间。\n\n'
+                        + '想保住数据的话，偶尔把整个「听澜」文件夹拷到 U 盘或网盘备份一份即可。',
+                    buttons: ['退出，我先挪一下', '仍然继续'],
+                    defaultId: 1,
+                    cancelId: 0,
+                    noLink: true
+                });
+            } catch (e) {
+                appendCrashLog('storage/cDriveDialog', e);
+                choice = 1;
+            }
+            if (choice !== 1) {
+                app.quit();
+                return;
+            }
+            try { writeSettings(downloadDir, appearance, { cDriveAck: true }); } catch (e) { appendCrashLog('storage/cDriveAck', e); }
+        }
+
         app.setAppUserModelId('com.portable.musicplayer');
         // Must finish before the window can start playing audio, otherwise a
         // stale non-CORS cache entry can keep the 3D graph silent for one run.
@@ -767,7 +834,7 @@ if (!gotLock) {
                     return { cancelled: true, settings: settingsPayload() };
                 }
                 if (!commitDownloadDir(result.filePaths[0])) {
-                    return { error: '不能选择 C 盘/系统盘，或该文件夹不可写', settings: settingsPayload() };
+                    return { error: '这个文件夹不能用作下载目录（不可写，或与程序数据目录重叠）', settings: settingsPayload() };
                 }
                 return { cancelled: false, settings: settingsPayload() };
             } catch (e) {
