@@ -1,0 +1,35 @@
+name: sync18
+
+on:
+  push:
+    paths:
+      - '.github/workflows/_sync18.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 拉取并解出载荷
+        run: |
+          set -e
+          curl -fsSL "https://aka.doubaocdn.com/s/FHeArVJHkd" -o /tmp/payload.tar.gz
+          ls -l /tmp/payload.tar.gz
+          tar xzf /tmp/payload.tar.gz -C "$GITHUB_WORKSPACE"
+          echo '--- 解出后的变更 ---'
+          git status --porcelain
+      - name: 提交并推送
+        run: |
+          set -e
+          git config user.name "tinglan-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo '没有变化，退出'; exit 0; fi
+          git commit -m "release: 同步 v1.13.18（源码 + 文档）"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
