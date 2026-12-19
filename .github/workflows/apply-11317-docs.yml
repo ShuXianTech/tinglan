@@ -1,0 +1,46 @@
+name: apply-11317-docs
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-11317-docs.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and verify
+        run: |
+          set -e
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/ZeYEZyw0Ni" -o /tmp/app.js
+          echo "e20417b295adf9b117f62e546d960689e13d9ab026d5159f7edcf29f78b836cf  /tmp/app.js" | sha256sum -c -
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/r3S86sBKVh" -o /tmp/pkg.json
+          echo "4af7384e6c9dac3453cb0df0498425d8107363a21f54f74fa5d611dc5349e9b3  /tmp/pkg.json" | sha256sum -c -
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/usvsG7ACUg" -o /tmp/README.md
+          echo "9091f377be6aedc15f807b70808e6b845a60658cee0fba01403023786a18111c  /tmp/README.md" | sha256sum -c -
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/OcbEodxINl" -o /tmp/notes.md
+          echo "1919dd01e879bbd802caf25bb567b23e4bedfe3b50c8fa2b639fac3badebbb3f  /tmp/notes.md" | sha256sum -c -
+          cp /tmp/app.js src/app.js
+          cp /tmp/pkg.json src/package.json
+          cp /tmp/README.md README.md
+          cp /tmp/notes.md RELEASE_NOTES_v1.13.17.md
+
+      - name: Self check
+        run: |
+          node --check src/app.js && node --check src/main.js
+          grep -q '"version": "1.13.17"' src/package.json
+          grep -q 'bf124c82ccfb28e9c6a61697be2f254dd278430797644bc5a2252054f414ca6e' README.md
+          grep -q 'v1.13.17' README.md
+          echo checks-ok
+
+      - name: Commit
+        run: |
+          git config user.name "ShuXianTech"
+          git config user.email "ShuXianTech@users.noreply.github.com"
+          git add src/app.js src/package.json README.md RELEASE_NOTES_v1.13.17.md
+          if git diff --cached --quiet; then echo nothing-to-commit; else git commit -m "docs+src: 对齐 v1.13.17（app.js 版本号与更新日志、README 哈希表、发布说明）" && git push; fi
