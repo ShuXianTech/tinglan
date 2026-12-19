@@ -4,26 +4,26 @@
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
-**当前版本：v1.13.16**（2026-12-18）
+**当前版本：v1.13.17**（2026-12-19）
 
 ## 下载
 
 安装包已挂到 Release 附件，长期入口如下（不使用临时分享链接）：
 
-- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.16
-- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.16/tinglan-v1.13.16-clean.zip
+- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.17
+- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.17/tinglan-v1.13.17-clean.zip
 
 | 项目 | 值 |
 | --- | --- |
-| 文件名 | `tinglan-v1.13.16-clean.zip` |
-| 大小 | 86.1 MB（90,302,630 字节） |
-| SHA-256 | `d1dea5f5ce363e3b6b40c7b3ecf12b24b2f3467177f9933b9398c8d3363bd831` |
+| 文件名 | `tinglan-v1.13.17-clean.zip` |
+| 大小 | 86.1 MB（90,304,844 字节） |
+| SHA-256 | `bf124c82ccfb28e9c6a61697be2f254dd278430797644bc5a2252054f414ca6e` |
 | 运行时 | Electron，绿色版 |
 
 下载后用下面的命令核对校验值：
 
 ```powershell
-Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.17-clean.zip -Algorithm SHA256
 ```
 
 ## 安装
@@ -47,6 +47,12 @@ Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
 | `servers.a` / `servers.b` / `servers.c` | 接口协议要求的来源标识（Meting 类接口的 `?server=` 值） |
 | `labels` | 三个检索位在界面上的显示名（`a` / `b` / `c` / `all`） |
 
+## v1.13.17 改了什么
+
+- 只有 C 盘的单分区电脑不再被拦在启动前：放在系统盘先弹一次风险提示，选「仍然继续」即以本文件夹 `data` 目录运行，选择会记住。
+- 包目录不可写（解压在 `C:\Program Files`、只读盘或被安全软件拦截）时，数据和缓存自动回落到 `%LOCALAPPDATA%\听澜`，不再直接报错退出。
+- 修掉报错框里写死的旧文件夹名；窗口图标在缺 png 时按实际存在的文件回落。
+
 ## v1.13.16 改了什么
 
 - 原 Pro 专属功能（3D 环绕、环绕速度调节）全部对所有人免费开放，不再需要授权码。
@@ -61,7 +67,7 @@ Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
 ## v1.13.14 改了什么
 
 - **接口外置**：检索、歌单、歌词、音源、会员标记全部改为从 `data/sources.json` 读取，包里不再出现任何第三方接口地址。文件不存在时自动生成空模板，留空即降级。
-- **授权换成签名**：旧版是 HMAC + 明文密钥，任何人打开 `main.js` 就能算出任意机器码的授权码。现在改为 Ed25519 验签，包里只保留公钥，出码需要作者私钥。旧授权码作废。
+- **授权机制沿革**：早期版本曾区分免费 / Pro 并带有授权校验；整套授权面板、机器码、激活流程与验签代码已在 v1.13.16 移除，相关 Pro 功能对所有人免费开放，包内不含私钥或授权文件。
 - **文案中性化**：来源角标、筛选按钮、提示语统一成「音源 A / 音源 B / 音源 C」，显示名可在 `labels` 里改。
 - **沿用 1.13.13**：全屏左上角关闭按钮点击区 180×160 → 44×44、深色主题淡色方块去除、控件淡出时按钮常驻可见。
 
