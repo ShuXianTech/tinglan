@@ -1,0 +1,54 @@
+name: rel18
+
+on:
+  push:
+    paths:
+      - '.github/workflows/_rel18.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ShuXianTech/tinglan
+      TAG: v1.13.18
+      TARGET: b3d18eb75b00f504663261cebad34a105bcd6f0f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 下载附件并校验
+        run: |
+          set -e
+          curl -fsSL "https://aka.doubaocdn.com/s/RykyHoci7t" -o /tmp/tinglan-v1.13.18-clean.zip
+          ls -l /tmp/tinglan-v1.13.18-clean.zip
+          echo "71fc50180d3c992a77fda9ad94a90c438c439e51291a0808299c648652697382  /tmp/tinglan-v1.13.18-clean.zip" | sha256sum -c -
+
+      - name: 清理同名 tag / release
+        run: |
+          set -e
+          gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true
+          git push --delete origin "refs/tags/$TAG" || true
+
+      - name: 建 Release 并传附件
+        run: |
+          set -e
+          gh release create "$TAG" /tmp/tinglan-v1.13.18-clean.zip \
+            --repo "$REPO" \
+            --target "$TARGET" \
+            --title "听澜 v1.13.18" \
+            --notes-file RELEASE_NOTES_v1.13.18.md
+          gh release view "$TAG" --repo "$REPO" --json tagName,name,assets
+
+      - name: 移除本 workflow
+        run: |
+          set -e
+          git config user.name "tinglan-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm .github/workflows/_rel18.yml
+          git commit -m "ci: 移除一次性发布 workflow（已完成）"
+          git push origin HEAD:main
