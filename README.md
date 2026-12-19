@@ -6,16 +6,19 @@
 
 ## 下载
 
-可执行包暂未挂到 Release 附件；二进制包将随首个 Release 发布后在此附上，不使用临时分享链接作为长期入口。
+安装包已挂到 Release 附件，长期入口如下（不使用临时分享链接）：
+
+- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.16
+- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.16/tinglan-v1.13.16-clean.zip
 
 | 项目 | 值 |
 | --- | --- |
 | 文件名 | `tinglan-v1.13.16-clean.zip` |
-| 大小 | 约 87 MB |
+| 大小 | 86.6 MB（90,834,456 字节） |
 | SHA-256 | `f5e2457dc845f94b6a3e04a47b1c9a229fd5fdd31ce8c504cda56389235b1e73` |
 | 运行时 | Electron，绿色版 |
 
-附件上线后用下面的命令核对校验值：
+下载后用下面的命令核对校验值：
 
 ```powershell
 Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
@@ -74,16 +77,16 @@ Get-FileHash .\tinglan-v1.13.16-clean.zip -Algorithm SHA256
 ## 目录
 
 ```
-src/               应用层源码：适配层、窗口外壳、主题、桌面歌词窗（分批收录中）
+src/               应用层源码：适配层、窗口外壳、主题、桌面歌词窗
 config/            sources.json 空模板样例
 docs/index.html   发布页镜像（跳转到在线发布页）
 dist/              打包产物放这里，不进版本库
 ```
 
-源码随版本分批补全；可执行包待 Release 附件上线后提供。
+应用层源码已收录到 `src/`；可执行包见上方 Release 附件。
 
 ## 声明
 
-个人作品，非商业发行。仓库只放应用层源码与说明，不含 Electron 运行时、可执行包、音频文件、曲库镜像、接口地址或账号信息；可执行包以 Release 附件为准。
+个人作品，非商业发行。仓库只放应用层源码与说明，不含 Electron 运行时、音频文件、曲库镜像、接口地址或账号信息；可执行包以 Release 附件为准。仓库源码版权与使用条件见 [LICENSE](LICENSE)；发行包内附带的 Electron / Chromium 遵循其各自开源许可，原文见包内 `LICENSE` 与 `LICENSES.chromium.html`。
 
 程序搜索时会调用若干公开的第三方接口，域名与数据归各自运营方所有；接口失效则搜索结果为空，属预期行为。权利人如需下架某个端点，见 [COMPLIANCE.md](COMPLIANCE.md) 的联系方式，我会在下一版移除。
