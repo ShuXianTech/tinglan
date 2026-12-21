@@ -3602,7 +3602,7 @@
     function buildBackupPayload() {
         return {
             app: 'tinglan',
-            version: '1.13.17',
+            version: appVersion(),
             exportedAt: new Date().toISOString(),
             favorites: favorites,
             history: history,
@@ -4489,6 +4489,13 @@
     ];
 
     // 界面上的版本号一律取自更新日志首条，避免页面里写死后与版本脱节
+    // 版本号的唯一来源：更新日志首条（VERSION_LOG[0][0]）。
+    // 界面三处、备份导出、诊断文本全走这里，改版本只改 VERSION_LOG 一处。
+    function appVersion() {
+        var first = (typeof VERSION_LOG !== 'undefined' && VERSION_LOG[0]) ? VERSION_LOG[0][0] : '';
+        return String(first || '').replace(/^v/, '');
+    }
+
     function syncVersionLabels() {
         const cur = (VERSION_LOG[0] && VERSION_LOG[0][0]) || '';
         if (!cur) return;
