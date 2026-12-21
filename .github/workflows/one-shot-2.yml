@@ -1,0 +1,42 @@
+name: one-shot appjs fix
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply
+        run: node scripts/fix-appjs.js
+      - name: Syntax check
+        run: node --check src/app.js
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "tinglan-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add src/app.js
+          git commit -m "fix: 备份导出版本号收敛到 VERSION_LOG（唯一来源）"
+          git push
+      - name: Cleanup
+        run: |
+          set -e
+          git pull --rebase
+          git rm -q --ignore-unmatch .github/workflows/one-shot-2.yml
+          git rm -q --ignore-unmatch .github/workflows/one-shot-fix.yml
+          git rm -q --ignore-unmatch .github/workflows/ping.yml
+          git rm -q --ignore-unmatch scripts/fix-appjs.js
+          git rm -q --ignore-unmatch scripts/apply-fix.js
+          git rm -q --ignore-unmatch ping.txt
+          git commit -m "ci: 移除一次性 workflow 与探测文件（已完成）"
+          git push
