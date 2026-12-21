@@ -4,7 +4,7 @@
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
-**当前版本：v1.13.18**（2026-12-19）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
+**当前版本：v1.13.19**（2026-12-21）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
 
 ## 30 秒上手
 
@@ -19,20 +19,20 @@
 
 安装包已挂到 Release 附件，长期入口如下（不使用临时分享链接）：
 
-- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.18
-- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.18/tinglan-v1.13.18-clean.zip
+- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.19
+- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.19/tinglan-v1.13.19-clean.zip
 
 | 项目 | 值 |
 | --- | --- |
-| 文件名 | `tinglan-v1.13.18-clean.zip` |
-| 大小 | 86.1 MB（90,304,001 字节） |
-| SHA-256 | `71fc50180d3c992a77fda9ad94a90c438c439e51291a0808299c648652697382` |
+| 文件名 | `tinglan-v1.13.19-clean.zip` |
+| 大小 | 86.1 MB（90,295,967 字节） |
+| SHA-256 | `0b38fb6e54e33263ca2706294d0cde3a179a3bfb1b24538e0941740a3f4fb89a` |
 | 运行时 | Electron，绿色版 |
 
 下载后用下面的命令核对校验值：
 
 ```powershell
-Get-FileHash .\tinglan-v1.13.18-clean.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 ```
 
 ## 安装
@@ -55,6 +55,11 @@ Get-FileHash .\tinglan-v1.13.18-clean.zip -Algorithm SHA256
 | `endpoints.feeApi` | 会员标记接口，用 `{ids}` 占位，可留空 |
 | `servers.a` / `servers.b` / `servers.c` | 接口协议要求的来源标识（Meting 类接口的 `?server=` 值） |
 | `labels` | 三个检索位在界面上的显示名（`a` / `b` / `c` / `all`） |
+
+## v1.13.19 改了什么
+
+- 备份导出的 JSON 里版本号不再写死，跟界面一起从更新日志首条读取（之前停在 v1.13.17）。
+- 新增版本号一致性自检，纳入 CI，八处对不上就让构建失败。
 
 ## v1.13.18 改了什么
 

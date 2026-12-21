@@ -1,6 +1,6 @@
 {
   "name": "portable-music-player",
-  "version": "1.13.18",
+  "version": "1.13.19",
   "productName": "听澜",
   "description": "听澜 · 便携版桌面音乐播放器（Win7 x64）",
   "main": "main.js",
