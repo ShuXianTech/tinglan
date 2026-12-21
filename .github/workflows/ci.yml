@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  syntax-check:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,3 +21,5 @@ jobs:
             echo "checking $f"
             node --check "$f"
           done
+      - name: Version consistency (VERSION_LOG is the single source of truth)
+        run: node scripts/check-versions.js
