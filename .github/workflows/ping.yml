@@ -19,6 +19,15 @@ jobs:
           date -u +'%Y-%m-%dT%H:%M:%SZ' > ping.txt
           git config user.name "tinglan-sync-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add ping.txt
-          git commit -m "chore: ping"
+          {
+            echo "== node $(node -v)"
+            node scripts/fix-appjs.js
+            echo "== script exit=$?"
+            git status --porcelain
+            node --check src/app.js && echo "== syntax ok"
+          } > fix.log 2>&1 || true
+          echo "== tail fix.log" && tail -20 fix.log
+          git add ping.txt fix.log
+          git add src/app.js || true
+          git commit -m "fix: app.js 版本号收敛到 VERSION_LOG（唯一来源）"
           git push
