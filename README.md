@@ -1,7 +1,7 @@
 # 听澜 TingLan · 能装进 U 盘的 Win7 音乐播放器
 
 <p align="center">
-  <img src="https://aka.doubaocdn.com/s/xAGFryf5SW" alt="听澜 全屏歌词" width="860">
+  <img src="docs/screenshots/04-fullscreen.jpg" alt="听澜 全屏歌词" width="860">
 </p>
 
 <p align="center"><sub>全屏歌词：封面、当前句高亮、下一句预览，底部一条播放条。<code>F</code> 进入，<code>Esc</code> 退出。</sub></p>
@@ -9,8 +9,8 @@
 一个 Windows 便携式音乐播放器：搜索、播放、下载、收藏、播放历史、全屏歌词、桌面歌词小窗、3D 环绕、导入歌单，解压即用。不写注册表、不要管理员权限，收藏 / 历史 / 设置全在程序目录的 `data/` 里，整包拷走就带走全部状态。
 
 <p align="center">
-  <img src="https://aka.doubaocdn.com/s/wLhqz43Kbm" alt="桌面歌词小窗" width="420">
-  <img src="https://aka.doubaocdn.com/s/OYmeKO9m4Z" alt="外观自定义" width="420">
+  <img src="docs/screenshots/06-desktop-lyric.jpg" alt="桌面歌词小窗" width="420">
+  <img src="docs/screenshots/05-settings.jpg" alt="外观自定义" width="420">
 </p>
 
 <p align="center"><sub>左：桌面歌词小窗（浮在桌面最上层）　右：外观自定义（6 套预设、6 种主色、缩放、氛围、圆角、毛玻璃、动效）</sub></p>
@@ -22,13 +22,13 @@
 - **老机器友好**：Windows 7 SP1 到 11 的 64 位都能跑，不需要安装、不依赖额外运行库、360 环境下免管理员。
 
 <p align="center">
-  <img src="https://aka.doubaocdn.com/s/gVGP25TI7M" alt="首页" width="420">
-  <img src="https://aka.doubaocdn.com/s/7QAMnun78F" alt="搜索与播放" width="420">
+  <img src="docs/screenshots/01-home.jpg" alt="首页" width="420">
+  <img src="docs/screenshots/03-playing.jpg" alt="搜索与播放" width="420">
 </p>
 
 <p align="center"><sub>首页与搜索结果：三个音源随时切换，正在播的曲目和用的哪个音源直接写在搜索框下面。</sub></p>
 
-> 截图截自听澜本体（深色「午夜蓝」外观），歌曲信息用了示例数据，便于看清界面。
+> 截图截自听澜本体（深色「午夜蓝」外观），歌曲信息用了示例数据，便于看清界面；原图在 `docs/screenshots/`。
 
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
@@ -92,7 +92,7 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 
 ## v1.13.18 改了什么
 
-- 界面上的版本号不再写死在页面里：启动时从更新日志首条读取，写进主界面右上角版本标、设置页更新日志标与设置页底部那行，之后改版本只改一处。
+- 界面上的版本号不再写死在页面里：启动时从更新日志首条读取，写进主界面右上角版本号、设置页更新日志标与设置页底部那行，之后改版本只改一处。
 - 修掉上一版界面上仍显示 v1.13.16 的问题（v1.13.17 包里 `index.html` 的三处版本号是硬编码的，没有 JS 覆盖）。
 - 更新日志条目补齐到 108 个版本。
 
@@ -124,7 +124,7 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 ## 更多截图
 
 <p align="center">
-  <img src="https://aka.doubaocdn.com/s/x7uBSMIqD3" alt="搜索结果列表" width="860">
+  <img src="docs/screenshots/02-search.jpg" alt="搜索结果列表" width="860">
 </p>
 
 <p align="center"><sub>搜索结果：歌名、歌手、专辑、时长一屏看完，右侧直接收藏。</sub></p>
@@ -154,10 +154,11 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 ## 目录
 
 ```
-src/               应用层源码：适配层、窗口外壳、主题、桌面歌词窗
-config/            sources.json 空模板样例
-docs/index.html   跳转到最新 Release 页
-dist/              打包产物放这里，不进版本库
+src/                    应用层源码：适配层、窗口外壳、主题、桌面歌词窗
+config/                 sources.json 空模板样例
+docs/index.html         跳转到最新 Release 页
+docs/screenshots/       README 用界面截图
+dist/                   打包产物放这里，不进版本库
 ```
 
 应用层源码已收录到 `src/`；可执行包见上方 Release 附件。
