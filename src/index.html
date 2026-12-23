@@ -89,7 +89,7 @@
         </div>
         <div class="side-foot">
             <span>听澜 · TINGLAN</span>
-            <span id="versionBadge">v1.13.19</span>
+            <span id="versionBadge">v1.13.20</span>
         </div>
     </aside>
 
@@ -557,6 +557,21 @@
         </div>
 
 
+        <section class="settings-section" aria-labelledby="langSectionTitle">
+            <div class="settings-row-head">
+                <div class="settings-label" id="langSectionTitle">界面语言 / Language</div>
+                <span class="settings-badge" id="langBadge">中文</span>
+            </div>
+            <div class="look-row">
+                <span class="look-key">应用界面</span>
+                <div class="theme-choice-group look-theme-group" id="langChoice" role="group" aria-label="界面语言">
+                    <button class="theme-choice" data-lang-choice="zh" type="button" aria-pressed="false">中文</button>
+                    <button class="theme-choice" data-lang-choice="en" type="button" aria-pressed="false">English</button>
+                </div>
+            </div>
+            <p class="settings-note">切换后立即生效并记住，下次打开保持；对外文档的英文版见 README.en.md。</p>
+        </section>
+
         <section class="settings-section" aria-labelledby="lookSectionTitle">
             <div class="settings-row-head">
                 <div class="settings-label" id="lookSectionTitle">外观自定义</div>
@@ -769,7 +784,7 @@
         <section class="settings-section changelog-section" aria-labelledby="changelogSectionTitle">
             <div class="settings-row-head">
                 <div class="settings-label" id="changelogSectionTitle">更新日志</div>
-                <span class="settings-badge" id="changelogBadge">v1.13.19 · 电脑端</span>
+                <span class="settings-badge" id="changelogBadge">v1.13.20 · 电脑端</span>
                 <button class="changelog-toggle" id="changelogToggle" type="button" aria-expanded="false" aria-controls="changelogBody">展开</button>
             </div>
             <p class="settings-note changelog-hint" id="changelogHint">从 v1.0.0 到当前版，共 108 个版本，倒序排列；按电脑端 / 安卓端标注。</p>
@@ -778,7 +793,7 @@
             </div>
         </section>
 
-        <div class="settings-footer" id="settingsFooter">版本 v1.13.19 · 电脑端 · 播放记录和收藏仍保存在程序 data 目录</div>
+        <div class="settings-footer" id="settingsFooter">版本 v1.13.20 · 电脑端 · 播放记录和收藏仍保存在程序 data 目录</div>
     </div>
 </div>
 
@@ -815,5 +830,7 @@
 <script src="app.js"></script>
 <script src="shell.js"></script>
 <script src="theme.js"></script>
+<script src="i18n-dict.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

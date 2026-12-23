@@ -1,5 +1,7 @@
 # 听澜 TingLan · 能装进 U 盘的 Win7 音乐播放器
 
+<p align="center"><sub><b>中文</b> · <a href="README.en.md">English</a></sub></p>
+
 <p align="center">
   <img src="docs/screenshots/04-fullscreen.jpg" alt="听澜 全屏歌词" width="860">
 </p>
@@ -20,6 +22,7 @@
 - **桌面歌词小窗**：屏幕底部一个独立置顶窗，显示当前句、译文和下一句。切歌、暂停、调歌词偏移都会同步过去；关掉小窗不会退出听澜。
 - **外观真的能改**：6 套预设、6 种主色、界面缩放、背景氛围、圆角、毛玻璃与动效开关，改完立刻生效并记住。
 - **老机器友好**：Windows 7 SP1 到 11 的 64 位都能跑，不需要安装、不依赖额外运行库、360 环境下免管理员。
+- **中英双语**：设置最上方一键切换界面语言，选完记住；侧栏、播放条、全屏歌词、桌面歌词小窗、设置页和报错框全部跟着换。
 
 <p align="center">
   <img src="docs/screenshots/01-home.jpg" alt="首页" width="420">
@@ -33,7 +36,7 @@
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
-**当前版本：v1.13.19**（2026-12-21）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
+**当前版本：v1.13.20**（2026-12-23）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
 
 ## 30 秒上手
 
@@ -48,20 +51,20 @@
 
 安装包已挂到 Release 附件，长期入口如下（不使用临时分享链接）：
 
-- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.19
-- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.19/tinglan-v1.13.19-clean.zip
+- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.20
+- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.20/tinglan-v1.13.20-clean.zip
 
 | 项目 | 值 |
 | --- | --- |
-| 文件名 | `tinglan-v1.13.19-clean.zip` |
-| 大小 | 86.1 MB（90,295,967 字节） |
-| SHA-256 | `0b38fb6e54e33263ca2706294d0cde3a179a3bfb1b24538e0941740a3f4fb89a` |
+| 文件名 | `tinglan-v1.13.20-clean.zip` |
+| 大小 | 86.1 MB（90,312,052 字节） |
+| SHA-256 | `ccff0234e79e8e2119f1f14e5dd1f6000f91a677afde41497e84b3689c6ec00e` |
 | 运行时 | Electron，绿色版 |
 
 下载后用下面的命令核对校验值：
 
 ```powershell
-Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.20-clean.zip -Algorithm SHA256
 ```
 
 ## 安装
@@ -84,6 +87,20 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 | `endpoints.feeApi` | 会员标记接口，用 `{ids}` 占位，可留空 |
 | `servers.a` / `servers.b` / `servers.c` | 接口协议要求的来源标识（Meting 类接口的 `?server=` 值） |
 | `labels` | 三个检索位在界面上的显示名（`a` / `b` / `c` / `all`） |
+
+## v1.13.20 改了什么
+
+- **界面中英双语**：设置面板最上方新增「界面语言」，点 English 立刻切换，选择记在 `data/settings.json`，下次打开保持；点「中文」随时切回。没选过时按系统语言自动判断。
+- **英文覆盖到细节**：侧栏、首页、搜索、收藏、播放历史、播放条、播放队列、全屏歌词、桌面歌词小窗、设置页全部条目，以及系统报错框、播放失败原因和拒绝提示都在内。
+- **动态文案也翻了**：`共 N 首`、`N 万 / N 亿`、`N 分钟前`、`正在播放（音源 A）：…`、`（音质 无损）` 这类运行时拼出来的句子有对应规则，不是只翻静态标签。
+- **更新日志保留中文**：114 条历史版本说明不逐条翻译，英文界面在列表上方那行说明里写明了这一点。
+- 仓库新增 `README.en.md` 英文说明，两份 README 顶部互链。
+
+<p align="center">
+  <img src="docs/screenshots/zh-language-switch.jpg" alt="设置里的界面语言" width="860">
+</p>
+
+<p align="center"><sub>设置 → 界面语言：中文 / English 一键切换，切换即时生效并记住。</sub></p>
 
 ## v1.13.19 改了什么
 
@@ -154,10 +171,12 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 ## 目录
 
 ```
-src/                    应用层源码：适配层、窗口外壳、主题、桌面歌词窗
+src/                    应用层源码：适配层、窗口外壳、主题、桌面歌词窗、中英词典
 config/                 sources.json 空模板样例
 docs/index.html         跳转到最新 Release 页
-docs/screenshots/       README 用界面截图
+docs/screenshots/       README 用界面截图（中英双版）
+README.md               中文说明
+README.en.md            英文说明
 dist/                   打包产物放这里，不进版本库
 ```
 

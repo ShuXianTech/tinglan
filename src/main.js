@@ -55,6 +55,30 @@ const crashDir = path.join(dataDir, 'crash');
 // response that Web Audio treats as cross-origin-tainted. Clear it once.
 const spatialCacheFlag = path.join(dataDir, '.spatial-cache-cleared-v126');
 const settingsFile = path.join(dataDir, 'settings.json');
+
+// 界面语言：渲染层切换语言时通过 IPC 写回 settings.json 的 lang 字段，
+// 主进程的系统对话框（报错框、选文件夹窗口）跟着换语言；旧版设置文件没有 lang 时按系统语言判断。
+let uiLang = 'zh';
+function T(zh, en) { return uiLang === 'en' ? en : zh; }
+function initLang() {
+    const saved = String(readSettings().lang || '').toLowerCase();
+    if (saved === 'en' || saved === 'zh') { uiLang = saved; return; }
+    let locale = '';
+    try { locale = String(app.getLocale() || '').toLowerCase(); } catch (e) {}
+    uiLang = locale.indexOf('zh') === 0 ? 'zh' : 'en';
+}
+function saveLang(next) {
+    uiLang = next === 'en' ? 'en' : 'zh';
+    try {
+        const previous = readSettings();
+        previous.lang = uiLang;
+        const tmp = settingsFile + '.tmp';
+        fs.writeFileSync(tmp, JSON.stringify(previous, null, 2), 'utf8');
+        try { fs.renameSync(tmp, settingsFile); }
+        catch (e) { fs.copyFileSync(tmp, settingsFile); try { fs.unlinkSync(tmp); } catch (_) {} }
+    } catch (e) { try { appendCrashLog('settings/lang', e); } catch (_) {} }
+    return uiLang;
+}
 const defaultDownloadDir = path.join(storageRoot, 'downloads');
 // 第三方接口从 data/sources.json 读，不再写死在包里。
 // 文件缺失时生成一份空模板，对应功能自动降级为"未配置"。
@@ -121,7 +145,7 @@ function detectSystemTier() {
     const forced = String(process.env.TL_FORCE_OS || '').toLowerCase();
     if (forced === 'win7') return { platform: 'win32', tier: 'win7', label: 'Windows 7', lite: false };
     if (forced === 'win10') return { platform: 'win32', tier: 'win10', label: 'Windows 10', lite: false };
-    if (process.platform !== 'win32') return { platform: process.platform, tier: 'other', label: '非 Windows', lite: false };
+    if (process.platform !== 'win32') return { platform: process.platform, tier: 'other', label: uiLang === 'en' ? 'Not Windows' : '非 Windows', lite: false };
     const rel = os.release() || '';
     const parts = rel.split('.');
     const major = parseInt(parts[0], 10);
@@ -536,7 +560,7 @@ if (!gotLock) {
             skipTaskbar: true,
             alwaysOnTop: true,
             backgroundColor: '#171814',
-            title: '听澜 · 桌面歌词',
+            title: T('听澜 · 桌面歌词', 'TingLan · Desktop lyrics'),
             webPreferences: {
                 contextIsolation: true,
                 nodeIntegration: false,
@@ -550,7 +574,7 @@ if (!gotLock) {
             }
         });
         lyricWindow.setAlwaysOnTop(true, 'floating');
-        lyricWindow.loadFile(path.join(__dirname, 'desktop-lyric.html'));
+        lyricWindow.loadFile(path.join(__dirname, 'desktop-lyric.html'), { query: { lang: uiLang } });
         lyricWindow.once('ready-to-show', () => {
             if (!lyricWindow || lyricWindow.isDestroyed()) return;
             lyricWindow.showInactive();
@@ -595,7 +619,7 @@ if (!gotLock) {
             thickFrame: true,
             hasShadow: true,
             backgroundColor: '#f4f4f1',
-            title: '听澜',
+            title: T('听澜', 'TingLan'),
             icon: windowIconPath(appearance.preset),
             webPreferences: {
                 contextIsolation: true,
@@ -650,7 +674,8 @@ if (!gotLock) {
         mainWindow.webContents.on('did-fail-load', (event, code, desc, validatedUrl, isMainFrame) => {
             if (isMainFrame === false || code === -3) return;
             appendCrashLog('did-fail-load', `${code} ${desc} ${validatedUrl || ''}`);
-            dialog.showErrorBox('页面加载失败', `错误 ${code}: ${desc}\n\n请确认 index.html、app.js、api.js 与 main.js 在同一个目录。`);
+            dialog.showErrorBox(T('页面加载失败', 'Page failed to load'), T(`错误 ${code}: ${desc}\n\n请确认 index.html、app.js、api.js 与 main.js 在同一个目录。`,
+                `Error ${code}: ${desc}\n\nMake sure index.html, app.js, api.js and main.js sit in the same folder.`));
         });
 
         // 渲染进程崩溃时最多自动恢复两次，避免无限重载循环。
@@ -663,7 +688,9 @@ if (!gotLock) {
                 rendererReloadCount = 0;
             }
             if (rendererReloadCount >= 2) {
-                dialog.showErrorBox('界面进程反复崩溃', '程序已记录崩溃日志到 data\\crash\\main.log。请重启播放器；如果仍然崩溃，请把该日志发给开发者。');
+                dialog.showErrorBox(T('界面进程反复崩溃', 'The interface keeps crashing'),
+                    T('程序已记录崩溃日志到 data\\crash\\main.log。请重启播放器；如果仍然崩溃，请把该日志发给开发者。',
+                      'A crash log was written to data\\crash\\main.log. Please restart the player; if it keeps crashing, send that log to the developer.'));
                 return;
             }
             rendererReloadCount += 1;
@@ -695,19 +722,25 @@ if (!gotLock) {
     }
 
     app.whenReady().then(async () => {
+        initLang();
         // 系统盘启动：弹一次风险确认，不硬拦。选择记进 settings.json，之后不再打扰。
         if (onSystemDrive && readSettings().cDriveAck !== true) {
             let choice = 0;
             try {
                 choice = dialog.showMessageBoxSync({
                     type: 'warning',
-                    title: '听澜正在系统盘运行',
-                    message: '听澜现在放在系统盘（' + String(process.env.SystemDrive || 'C:').replace(/[\\/]+$/, '') + '）里。',
-                    detail: '便携版推荐放在 D 盘或 E 盘；只有 C 盘的电脑也可以直接用，但要注意：\n\n'
+                    title: T('听澜正在系统盘运行', 'TingLan is running from the system drive'),
+                    message: T('听澜现在放在系统盘（' + String(process.env.SystemDrive || 'C:').replace(/[\\/]+$/, '') + '）里。',
+                        'TingLan now lives on the system drive (' + String(process.env.SystemDrive || 'C:').replace(/[\\/]+$/, '') + ').'),
+                    detail: T('便携版推荐放在 D 盘或 E 盘；只有 C 盘的电脑也可以直接用，但要注意：\n\n'
                         + '· 收藏、设置、缓存、下载都会写在这个文件夹里，重装系统或格式化会一起删掉；\n'
                         + '· 系统盘空间紧张时，缓存和下载会占它的空间。\n\n'
                         + '想保住数据的话，偶尔把整个「听澜」文件夹拷到 U 盘或网盘备份一份即可。',
-                    buttons: ['退出，我先挪一下', '仍然继续'],
+                        'The portable build prefers a D: or E: drive. A single-partition machine works too, just keep in mind:\n\n'
+                        + '· Favorites, settings, cache and downloads are written into this folder, so reinstalling Windows or formatting wipes them;\n'
+                        + '· When the system drive gets tight, cache and downloads eat into that space.\n\n'
+                        + 'To keep your data, occasionally copy the whole TingLan folder to a USB stick or cloud drive.'),
+                    buttons: [T('退出，我先挪一下', 'Quit, I will move it first'), T('仍然继续', 'Continue anyway')],
                     defaultId: 1,
                     cancelId: 0,
                     noLink: true
@@ -825,9 +858,9 @@ if (!gotLock) {
             if (!canReadSettings(event) || !mainWindow) return { error: '无权访问设置' };
             try {
                 const result = await dialog.showOpenDialog(mainWindow, {
-                    title: '选择下载文件夹',
+                    title: T('选择下载文件夹', 'Choose a download folder'),
                     defaultPath: downloadDir,
-                    buttonLabel: '选择这个文件夹',
+                    buttonLabel: T('选择这个文件夹', 'Use this folder'),
                     properties: ['openDirectory', 'createDirectory']
                 });
                 if (result.canceled || !result.filePaths || !result.filePaths.length) {
@@ -1020,9 +1053,9 @@ if (!gotLock) {
             if (!canReadSettings(event)) return { error: '无权导入备份' };
             try {
                 const result = await dialog.showOpenDialog(mainWindow, {
-                    title: '选择听澜备份文件',
+                    title: T('选择听澜备份文件', 'Choose a TingLan backup'),
                     defaultPath: downloadDir,
-                    filters: [{ name: '听澜备份', extensions: ['json'] }],
+                    filters: [{ name: T('听澜备份', 'TingLan backup'), extensions: ['json'] }],
                     properties: ['openFile']
                 });
                 if (result.canceled || !result.filePaths.length) return { canceled: true };
@@ -1135,6 +1168,11 @@ if (!gotLock) {
                 appendCrashLog('download/retry', e);
                 return { ok: false, error: '重试启动失败' };
             }
+        });
+
+        ipcMain.handle('app:set-lang', async (event, lang) => {
+            if (!canReadSettings(event)) return uiLang;
+            return saveLang(lang);
         });
 
         createWindow();

@@ -1,4 +1,30 @@
 (function () {
+    const params = new URLSearchParams(location.search);
+    const hasLang = params.has('lang');
+    const LANG = hasLang
+        ? (params.get('lang') === 'en' ? 'en' : 'zh')
+        : ((String(navigator.language || 'zh').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en');
+
+    const L = LANG === 'en'
+        ? {
+            brand: 'TingLan',
+            waiting: 'Waiting for playback',
+            noLyric: 'No lyrics for this track',
+            paused: 'Paused',
+            next: 'Next  ',
+            title: 'TingLan · Desktop lyrics',
+            close: 'Close desktop lyrics'
+        }
+        : {
+            brand: '听澜',
+            waiting: '正在等待播放',
+            noLyric: '这首歌暂无歌词',
+            paused: '已暂停',
+            next: '下一句  ',
+            title: '听澜 · 桌面歌词',
+            close: '关闭桌面歌词'
+        };
+
     const titleEl = document.getElementById('dlTitle');
     const artistEl = document.getElementById('dlArtist');
     const textEl = document.getElementById('dlText');
@@ -7,27 +33,36 @@
     const closeBtn = document.getElementById('dlClose');
     let last = null;
 
+    document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
+    document.title = L.title;
+    if (closeBtn) {
+        closeBtn.title = L.close;
+        closeBtn.setAttribute('aria-label', L.close);
+    }
+    if (titleEl) titleEl.textContent = L.brand;
+    if (textEl) textEl.textContent = L.waiting;
+
     function render(payload) {
         if (!payload || typeof payload !== 'object') return;
         last = payload;
-        titleEl.textContent = payload.title || '听澜';
+        titleEl.textContent = payload.title || L.brand;
         artistEl.textContent = payload.artist || '';
         document.body.classList.toggle('is-paused', !payload.playing);
         if (!payload.hasSong) {
-            textEl.textContent = '正在等待播放';
+            textEl.textContent = L.waiting;
             transEl.textContent = '';
             nextEl.textContent = '';
             return;
         }
         if (!payload.hasLyric) {
-            textEl.textContent = payload.playing ? '这首歌暂无歌词' : '已暂停';
+            textEl.textContent = payload.playing ? L.noLyric : L.paused;
             transEl.textContent = '';
             nextEl.textContent = '';
             return;
         }
         textEl.textContent = payload.text || '♪';
         transEl.textContent = payload.trans || '';
-        nextEl.textContent = payload.next ? '下一句  ' + payload.next : '';
+        nextEl.textContent = payload.next ? L.next + payload.next : '';
     }
 
     if (window.electronAPI && window.electronAPI.desktopLyric) {

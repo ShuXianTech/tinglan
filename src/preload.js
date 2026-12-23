@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     exportBackup: (payload) => ipcRenderer.invoke('backup:export', payload),
     importBackup: () => ipcRenderer.invoke('backup:import'),
     getSettings: () => ipcRenderer.invoke('settings:get'),
+    setLang: (lang) => ipcRenderer.invoke('app:set-lang', lang),
     systemInfo: () => ipcRenderer.invoke('system:info'),
     setAppearance: (appearance) => ipcRenderer.invoke('settings:set-appearance', appearance),
     chooseDownloadDir: () => ipcRenderer.invoke('settings:choose-download-dir'),
