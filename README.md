@@ -1,12 +1,35 @@
 # 听澜 TingLan · 能装进 U 盘的 Win7 音乐播放器
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/xAGFryf5SW" alt="听澜 全屏歌词" width="860">
+</p>
+
+<p align="center"><sub>全屏歌词：封面、当前句高亮、下一句预览，底部一条播放条。<code>F</code> 进入，<code>Esc</code> 退出。</sub></p>
+
 一个 Windows 便携式音乐播放器：搜索、播放、下载、收藏、播放历史、全屏歌词、桌面歌词小窗、3D 环绕、导入歌单，解压即用。不写注册表、不要管理员权限，收藏 / 历史 / 设置全在程序目录的 `data/` 里，整包拷走就带走全部状态。
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/wLhqz43Kbm" alt="桌面歌词小窗" width="420">
+  <img src="https://aka.doubaocdn.com/s/OYmeKO9m4Z" alt="外观自定义" width="420">
+</p>
+
+<p align="center"><sub>左：桌面歌词小窗（浮在桌面最上层）　右：外观自定义（6 套预设、6 种主色、缩放、氛围、圆角、毛玻璃、动效）</sub></p>
 
 **三件它做得比较认真的事**
 
 - **桌面歌词小窗**：屏幕底部一个独立置顶窗，显示当前句、译文和下一句。切歌、暂停、调歌词偏移都会同步过去；关掉小窗不会退出听澜。
 - **外观真的能改**：6 套预设、6 种主色、界面缩放、背景氛围、圆角、毛玻璃与动效开关，改完立刻生效并记住。
 - **老机器友好**：Windows 7 SP1 到 11 的 64 位都能跑，不需要安装、不依赖额外运行库、360 环境下免管理员。
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/gVGP25TI7M" alt="首页" width="420">
+  <img src="https://aka.doubaocdn.com/s/7QAMnun78F" alt="搜索与播放" width="420">
+</p>
+
+<p align="center"><sub>首页与搜索结果：三个音源随时切换，正在播的曲目和用的哪个音源直接写在搜索框下面。</sub></p>
+
+> 截图截自听澜本体（深色「午夜蓝」外观），歌曲信息用了示例数据，便于看清界面。
+
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
@@ -97,6 +120,14 @@ Get-FileHash .\tinglan-v1.13.19-clean.zip -Algorithm SHA256
 - **授权机制沿革**：早期版本曾区分免费 / Pro 并带有授权校验；整套授权面板、机器码、激活流程与验签代码已在 v1.13.16 移除，相关 Pro 功能对所有人免费开放，包内不含私钥或授权文件。
 - **文案中性化**：来源角标、筛选按钮、提示语统一成「音源 A / 音源 B / 音源 C」，显示名可在 `labels` 里改。
 - **沿用 1.13.13**：全屏左上角关闭按钮点击区 180×160 → 44×44、深色主题淡色方块去除、控件淡出时按钮常驻可见。
+
+## 更多截图
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/x7uBSMIqD3" alt="搜索结果列表" width="860">
+</p>
+
+<p align="center"><sub>搜索结果：歌名、歌手、专辑、时长一屏看完，右侧直接收藏。</sub></p>
 
 ## 兼容性
 
