@@ -36,14 +36,14 @@
 
 > **推荐解压到非系统盘（D 盘、E 盘等）。** 放在系统盘也能用——包括只有 C 盘的单分区电脑——启动时会弹一次风险提示，选「仍然继续」就以包内 `data` 目录运行，选择会记住；解压在 `C:\Program Files` 这类不可写目录时，数据自动落到 `%LOCALAPPDATA%\听澜`。
 
-**当前版本：v1.13.20**（2026-12-23）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
+**当前版本：v1.13.21**（2026-12-25）　·　[版本变更记录 CHANGELOG.md](CHANGELOG.md)
 
 ## 30 秒上手
 
 1. **下**：到 [最新 Release](https://github.com/ShuXianTech/tinglan/releases/latest) 抓 `tinglan-*-clean.zip`（下面有直链）。
 2. **解**：解压到 `D:\听澜\`，别在压缩包里直接双击。只有 C 盘的机器也能用，首次会问一次，选「仍然继续」。
 3. **跑**：双击 `听澜.exe`。没买代码签名，SmartScreen 会拦一次，点「更多信息 → 仍要运行」。
-4. **搜**：想搜歌，用记事本打开 `data\sources.json`，把音源填进 `endpoints`；不填也能打开、能播本地文件，只是搜索会提示「未配置音源」。
+4. **搜**：想搜歌，用记事本打开 `data\sources.json`，把音源填进 `endpoints`；首次启动会弹一次说明，「打开配置文件位置」直接带你到那儿。不填也能打开、能播本地文件，只是搜索会提示「未配置音源」。
 
 开起来之后：`F` 进全屏歌词，`Esc` 退出，左上角关闭按钮随时可点。收藏、播放记录、续播位置都写在这个文件夹的 `data\` 里，整个文件夹拷到 U 盘就等于带着全部状态走。
 
@@ -51,20 +51,20 @@
 
 安装包已挂到 Release 附件，长期入口如下（不使用临时分享链接）：
 
-- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.20
-- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.20/tinglan-v1.13.20-clean.zip
+- 发布页：https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.21
+- 直链：https://github.com/ShuXianTech/tinglan/releases/download/v1.13.21/tinglan-v1.13.21-clean.zip
 
 | 项目 | 值 |
 | --- | --- |
-| 文件名 | `tinglan-v1.13.20-clean.zip` |
-| 大小 | 86.1 MB（90,312,052 字节） |
-| SHA-256 | `ccff0234e79e8e2119f1f14e5dd1f6000f91a677afde41497e84b3689c6ec00e` |
+| 文件名 | `tinglan-v1.13.21-clean.zip` |
+| 大小 | 85.9 MB（90,025,967 字节） |
+| SHA-256 | `86be76a1a56ca9543ae8bbc643755998bcc305e858a665f2a74c41d858585ebc` |
 | 运行时 | Electron，绿色版 |
 
 下载后用下面的命令核对校验值：
 
 ```powershell
-Get-FileHash .\tinglan-v1.13.20-clean.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.21-clean.zip -Algorithm SHA256
 ```
 
 ## 安装
@@ -87,6 +87,19 @@ Get-FileHash .\tinglan-v1.13.20-clean.zip -Algorithm SHA256
 | `endpoints.feeApi` | 会员标记接口，用 `{ids}` 占位，可留空 |
 | `servers.a` / `servers.b` / `servers.c` | 接口协议要求的来源标识（Meting 类接口的 `?server=` 值） |
 | `labels` | 三个检索位在界面上的显示名（`a` / `b` / `c` / `all`） |
+
+## v1.13.21 改了什么
+
+- **首启说清「音源」这回事**：一个端点都没配时，第一次打开会弹一次说明，讲明听澜本身不带音源地址、只做播放器外壳，搜索只会发到你填的接口。
+- **一键定位配置**：框里的「打开配置文件位置」直接打开 `data/` 目录，`sources.json` 就在里面；点「以后再说」或配置好后不再弹。
+- **不填也能用**：播放本地文件、导入歌单、看歌词都正常，这句在框里写明了，避免以为装坏了。
+- **仓库侧**：源码改为标准 MIT 许可（GitHub 能识别）；历史发布说明归档进 `docs/releases/`。
+
+<p align="center">
+  <img src="docs/screenshots/07-sources-guide.jpg" alt="音源首启引导" width="860">
+</p>
+
+<p align="center"><sub>一个端点都没配时，第一次打开会看到这个框；「打开配置文件位置」直接带你到 data 目录。</sub></p>
 
 ## v1.13.20 改了什么
 

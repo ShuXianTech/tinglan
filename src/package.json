@@ -1,9 +1,9 @@
 {
   "name": "portable-music-player",
-  "version": "1.13.20",
+  "version": "1.13.21",
   "productName": "听澜",
   "description": "听澜 · 便携版桌面音乐播放器（Win7 x64）",
   "main": "main.js",
   "author": "ShuXianTech",
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "MIT"
 }

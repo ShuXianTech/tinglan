@@ -1,25 +1,21 @@
-Copyright (c) 2026 ShuXianTech. All rights reserved.
+MIT License
 
-# 听澜 TingLan 仓库源码许可
+Copyright (c) 2026 ShuXianTech
 
-本仓库中的应用层源码（`src/`）、配置样例、文档与说明文字，版权归
-ShuXianTech 所有。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. 你可以下载、运行 Release 附件提供的便携版程序，用于个人、非商业
-   场景。
-2. 未经作者书面许可，不得将本程序或其源码整体或部分用于商业目的、
-   二次打包分发、去除或替换版权标识、以及冒充作者名义发布。
-3. 本程序按「现状（AS IS）」提供，作者不对任何直接或间接损失负责。
-   程序搜索时调用的第三方接口，其域名、数据与可用性归各自运营方
-   所有，详见 COMPLIANCE.md。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-# 随发行包附带的开源组件
-
-Release 便携包内附带 Electron 与 Chromium 运行时，它们遵循各自的
-开源许可（MIT、BSD、LGPL 等），并非由本作品授权。对应许可原文：
-
-- 包内 `LICENSE`：Electron 贡献者及 GitHub Inc. 的 MIT 许可；
-- 包内 `LICENSES.chromium.html`：Chromium 及其依赖组件的许可清单。
-
-如对本作品源码的授权范围有疑问，请先在本仓库提 Issue 联系作者，
-获得书面同意后再行使用。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

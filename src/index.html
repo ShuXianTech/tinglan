@@ -89,7 +89,7 @@
         </div>
         <div class="side-foot">
             <span>听澜 · TINGLAN</span>
-            <span id="versionBadge">v1.13.20</span>
+            <span id="versionBadge">v1.13.21</span>
         </div>
     </aside>
 
@@ -519,6 +519,20 @@
     </div>
 </div>
 
+<div class="modal" id="sourcesGuideModal" role="dialog" aria-modal="true" aria-labelledby="sourcesGuideTitle">
+    <div class="modal-content">
+        <div class="modal-kicker">SOURCES</div>
+        <h3 id="sourcesGuideTitle">先配置音源，才能搜歌</h3>
+        <div class="modal-desc">听澜本身不带音源地址，这是有意为之：它只做播放器外壳，搜索时把关键词发到你自己填的接口。</div>
+        <div class="modal-desc" style="margin-top:10px">不填也能用：播放本地文件、导入歌单、看歌词都正常。</div>
+        <div class="modal-desc" style="margin-top:10px;word-break:normal">填法：把接口地址写进程序目录下的 data/sources.json 里的 endpoints，保存后重启程序。</div>
+        <div class="modal-actions">
+            <button class="modal-btn ghost" id="sourcesGuideLater" type="button">以后再说</button>
+            <button class="modal-btn primary" id="sourcesGuideOpen" type="button">打开配置文件位置</button>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
     <div class="modal-content">
         <div class="modal-kicker">RESTORE</div>
@@ -784,7 +798,7 @@
         <section class="settings-section changelog-section" aria-labelledby="changelogSectionTitle">
             <div class="settings-row-head">
                 <div class="settings-label" id="changelogSectionTitle">更新日志</div>
-                <span class="settings-badge" id="changelogBadge">v1.13.20 · 电脑端</span>
+                <span class="settings-badge" id="changelogBadge">v1.13.21 · 电脑端</span>
                 <button class="changelog-toggle" id="changelogToggle" type="button" aria-expanded="false" aria-controls="changelogBody">展开</button>
             </div>
             <p class="settings-note changelog-hint" id="changelogHint">从 v1.0.0 到当前版，共 108 个版本，倒序排列；按电脑端 / 安卓端标注。</p>
@@ -793,7 +807,7 @@
             </div>
         </section>
 
-        <div class="settings-footer" id="settingsFooter">版本 v1.13.20 · 电脑端 · 播放记录和收藏仍保存在程序 data 目录</div>
+        <div class="settings-footer" id="settingsFooter">版本 v1.13.21 · 电脑端 · 播放记录和收藏仍保存在程序 data 目录</div>
     </div>
 </div>
 

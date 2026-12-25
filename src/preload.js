@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     feeFlags: (ids) => ipcRenderer.invoke('music:fee-flags', ids),
     playLog: (payload) => ipcRenderer.invoke('diag:play-log', payload),
     copyText: (text) => ipcRenderer.invoke('diag:copy-text', text),
+    openDataFolder: () => ipcRenderer.invoke('sources:open-folder'),
     diagInfo: () => ipcRenderer.invoke('diag:log-info'),
     openLogFolder: () => ipcRenderer.invoke('diag:open-folder'),
     clearPlayLog: () => ipcRenderer.invoke('diag:clear-log'),

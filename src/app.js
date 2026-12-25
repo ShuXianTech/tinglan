@@ -4373,6 +4373,7 @@
     // ============ 更新日志（设置里那一栏） ============
     // 只放一句话摘要；完整说明在项目的更新日志文档里。
     const VERSION_LOG = [
+        ["v1.13.21","12-25","电脑端：第一次运行、且一个音源都没配时，会弹一次说明，讲清「听澜本身不带音源地址」以及怎么填，并给一个「打开配置文件位置」按钮直接定位到 data 目录；点「以后再说」或配置完成后不再打扰，未配置时搜索照旧提示。仓库侧：源码改为标准 MIT 许可，历史发布说明归档进 docs/releases。","Windows"],
         ["v1.13.20","12-23","电脑端：新增中英双语，设置页最上方可一键切换界面语言并记住选择；静态界面、动态提示、播放条、桌面歌词小窗和系统报错框全部跟随，连收集诊断时的失败原因也有英文；更新日志正文保留中文原文，英文界面在提示行里写明。仓库同时提供 README.en.md 英文说明。","Windows"],
         ["v1.13.19","12-21","电脑端：备份导出的版本号也改成从更新日志自动读取，不再写死；补上版本号一致性自检，CI 里八处对不上就红。","Windows"],
         ["v1.13.18","12-19","电脑端：界面上的版本号改成从更新日志自动读取，不再写死在页面里；修掉上一版界面仍显示 v1.13.16 的问题。"],
@@ -6069,4 +6070,34 @@
     renderResumeCard();
     loadHomeData();
     searchInput.focus();
+})();
+
+/* 音源首启引导：一个端点都没配时，第一次运行就把「为什么搜不了歌」说清楚。
+ * 点过任一按钮就记住，不再打扰；以后仍能从搜索时的状态提示找到线索。 */
+(function sourcesGuide() {
+    try {
+        if (localStorage.getItem('tinglan-sources-guide-seen') === '1') return;
+        var configured = true;
+        try {
+            configured = window.MusicAPI && typeof window.MusicAPI.configured === 'function'
+                ? !!window.MusicAPI.configured() : true;
+        } catch (e) { configured = true; }
+        if (configured) return;
+        var modal = document.getElementById('sourcesGuideModal');
+        if (!modal) return;
+        var close = function () {
+            modal.classList.remove('show');
+            try { localStorage.setItem('tinglan-sources-guide-seen', '1'); } catch (e) {}
+        };
+        var btnLater = document.getElementById('sourcesGuideLater');
+        var btnOpen = document.getElementById('sourcesGuideOpen');
+        if (btnLater) btnLater.addEventListener('click', close);
+        if (btnOpen) btnOpen.addEventListener('click', function () {
+            try {
+                if (window.electronAPI && electronAPI.openDataFolder) electronAPI.openDataFolder();
+            } catch (e) {}
+            close();
+        });
+        setTimeout(function () { modal.classList.add('show'); }, 700);
+    } catch (e) {}
 })();

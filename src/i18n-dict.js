@@ -272,6 +272,13 @@ window.TINGLAN_I18N_DICT = {
   "导入备份": "Import backup",
   "正在读取备份…": "Reading backup…",
   "取消": "Cancel",
+  /* ---------- 音源首启引导 ---------- */
+  "先配置音源，才能搜歌": "Configure a source before you can search",
+  "听澜本身不带音源地址，这是有意为之：它只做播放器外壳，搜索时把关键词发到你自己填的接口。": "TingLan ships with no source endpoints, by design: it is a player shell, and a search only sends keywords to the endpoints you fill in yourself.",
+  "不填也能用：播放本地文件、导入歌单、看歌词都正常。": "It works without them too: local files, imported playlists and lyrics all play normally.",
+  "填法：把接口地址写进程序目录下的 data/sources.json 里的 endpoints，保存后重启程序。": "To configure, put endpoint URLs under endpoints in data/sources.json inside the app folder, then restart.",
+  "以后再说": "Later",
+  "打开配置文件位置": "Open config file location",
   "合并导入": "Merge",
   "导入": "Import",
   "导入中...": "Importing...",

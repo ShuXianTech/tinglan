@@ -1010,6 +1010,19 @@ if (!gotLock) {
             }
         });
 
+        // 首启引导用：把 data/sources.json 所在位置直接摊开给用户看
+        ipcMain.handle('sources:open-folder', async () => {
+            try {
+                readSources();
+                fs.mkdirSync(dataDir, { recursive: true });
+                const message = await shell.openPath(dataDir);
+                return message ? { error: message } : { ok: true };
+            } catch (e) {
+                appendCrashLog('sources/openFolder', e);
+                return { error: '打开配置文件夹失败' };
+            }
+        });
+
         ipcMain.handle('diag:clear-log', async (event) => {
             if (!canReadSettings(event)) return { error: '无权访问日志' };
             try {

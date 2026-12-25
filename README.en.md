@@ -22,32 +22,39 @@ A portable desktop music player for Windows: search, play, download, favorites, 
 - **Appearance that really changes**: 6 presets, 6 accent colors, UI scale, background ambience, corner radius, glass and motion switches — applied instantly and remembered.
 - **Old-machine friendly**: runs on 64-bit Windows 7 SP1 through 11, no installer, no extra runtimes, no administrator prompt even with 360 security software installed.
 
+## What's new in v1.13.21
+
+- **A first-run note about sources.** With no endpoint configured, the first launch shows a one-time dialog explaining that TingLan ships with no source endpoints by design — it is a player shell, and a search only goes to endpoints you fill in yourself.
+- **One click to the config.** "Open config file location" opens the `data/` folder where `sources.json` lives; dismiss it, or configure sources, and it never appears again.
+- **Works without them.** Local files, imported playlists and lyrics all play normally — the dialog says so, so a fresh install doesn't look broken.
+- **Repository side.** Source code is now under the standard MIT license (recognized by GitHub); historical release notes moved to `docs/releases/`.
+
 ## What's new in v1.13.20
 
 - **Chinese + English interface.** Settings → Language at the top of the panel switches everything in one click and remembers the choice: sidebar, home, search, favorites, history, player bar, full-screen lyrics, every settings entry, the desktop lyric window, plus error dialogs and playback failure reasons.
 - Changelog entries stay in Chinese in this build (114 historical releases are not translated line by line); the English UI says so in the line above the list.
 - Repository also gains this English README.
 
-**Current version: v1.13.20** (2026-12-23) · [Changelog](CHANGELOG.md)
+**Current version: v1.13.21** (2026-12-25) · [Changelog](CHANGELOG.md)
 
 ## Download
 
 Attached to the GitHub Release, permanent links only (no temporary share links):
 
-- Release page: https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.20
-- Direct link: https://github.com/ShuXianTech/tinglan/releases/download/v1.13.20/tinglan-v1.13.20-clean.zip
+- Release page: https://github.com/ShuXianTech/tinglan/releases/tag/v1.13.21
+- Direct link: https://github.com/ShuXianTech/tinglan/releases/download/v1.13.21/tinglan-v1.13.21-clean.zip
 
 | Item | Value |
 | --- | --- |
-| File name | `tinglan-v1.13.20-clean.zip` |
-| Size | 86.1 MB (90,312,052 bytes) |
-| SHA-256 | `ccff0234e79e8e2119f1f14e5dd1f6000f91a677afde41497e84b3689c6ec00e` |
+| File name | `tinglan-v1.13.21-clean.zip` |
+| Size | 85.9 MB (90,025,967 bytes) |
+| SHA-256 | `86be76a1a56ca9543ae8bbc643755998bcc305e858a665f2a74c41d858585ebc` |
 | Runtime | Electron, portable build |
 
 Verify the download before running it:
 
 ```powershell
-Get-FileHash .\tinglan-v1.13.20-clean.zip -Algorithm SHA256
+Get-FileHash .\tinglan-v1.13.21-clean.zip -Algorithm SHA256
 ```
 
 ## 30-second start
